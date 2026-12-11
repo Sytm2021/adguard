@@ -1,0 +1,484 @@
+!=========================================
+! 📅 更新日期: 2026-12-11
+! 🚀 适用引擎: AdGuard Home / OpenWrt
+! v=1.2.1 (整合快手/王者荣耀/光遇/第五人格/小米渠道服 + 全量去重版)
+!=========================================
+
+!=========================================
+! [Module 01] 🎯 动态正则与广告特征匹配
+!=========================================
+! --- 穿山甲/字节系 动态特征 ---
+/pangolin.*\.com/
+/pangolin.*\.net/
+/webcast.*\.douyin\.com/
+/live.*\.douyin\.com/
+/webcast.*\.bytegecko\.com/
+/webcast.*\.amemv\.com/
+/p[0-9]+-be-pack-sign\.byteimg\.com/
+/sf[0-9]+-ttcdn-tos\.pstatp\.com/
+/mon[0-9]+.*\.fqnovel\.com/
+/.*novelapp\.fqnovelvod\.com/
+
+! --- 广告签名与 DGA 域名 ---
+/.*ad-sign.*\.byteimg\.com/
+/.*ad-sign.*\.tiktokcdn\.com/
+/.*ad-sign.*\.douyincdn\.com/
+/.*\.yingt\.fun/
+/.*\.hnzkclouds\.com/
+
+! --- Facebook 广域 CDN (防误杀模式) ---
+/scontent-[a-z]{3}[0-9]+.*\.fbcdn\.net/
+/external.*\.fbcdn\.net/
+
+!=========================================
+! [Module 02] 🌪️ 字节系深度净化 (根域名毁灭)
+! 说明: 针对番茄小说、抖音极速版的广告容器与日志回传
+!=========================================
+! --- 火山引擎与广告加速 ---
+||vegslb.com^
+||volcengine.com^
+||volcengineapi.com^
+||ecombdimg.com^
+||ecombdapi.com^
+||obj.ecombdstatic.com^
+||sf3-ttcdn-tos.pstatp.com^
+
+! --- 乱码域名与广告容器 ---
+||siomxity.net^
+||qtaeixd.com^
+||0kkkkkt.com^
+||ahdohpiechei.com^
+||ldhy.click^
+||fqnovelvod.com^
+||dig.bdurl.net^
+
+! --- 字节系核心控制与更新 ---
+||bytescm.com^
+||bytegecko.com^
+||mcs.snssdk.com^
+||toblog.ctobsnssdk.com^
+||log0-applog-lq.fqnovel.com^
+||mon.snssdk.com^
+||is.snssdk.com^
+||ttwebview.com^
+||ncdn.ttwebview.com^
+
+! --- 番茄特定广告 CDN ---
+||lf-ad-nhs-pos.byteimg.com^
+||monsetting.toutiao.com^
+||is-hl.snssdk.com^
+||lf-sourcecdn-tos.bytegecko.com^
+||p3-novel.byteimg.com^
+||lf3-reading.fqnovelpic.com^
+||pangle.io^
+||pangolin-sdk-toutiao.com^
+||ad.toutiao.com^
+
+!=========================================
+! [Module 03] 🚧 Meta (Facebook) 逃逸封锁
+! 说明: 封死 Fallback 备用通道与 OHTTP 隧道
+!=========================================
+! --- [核心] 广告配置与受众追踪 ---
+||an.facebook.com^
+||ad.facebook.com^
+||ads.facebook.com^
+||audience_network.facebook.com^
+||pixel.facebook.com^
+||mobile.facebook.com/ad_placements^
+||lm.facebook.com^
+||ice.facebook.com^
+
+! --- [核心] 封死所有 Fallback (备用逃逸通道) ---
+||graph-fallback.facebook.com^
+||mobile-fallback.facebook.com^
+||web-fallback.facebook.com^
+||gateway-fallback.facebook.com^
+||edge-mqtt-fallback.facebook.com^
+||payments-graph-fallback.facebook.com^
+||lookaside-fallback.facebook.com^
+||b-graph-fallback.facebook.com^
+||chat-e2ee-mini-fallback.facebook.com^
+
+! --- [核心] 阻断 OHTTP 隧道 (防DNS绕过) ---
+||ohttp-relay1.fastly-edge.com^
+||ohttp-relay2.fastly-edge.com^
+||hub5pn.v6.sandai.net^
+||xbase.cloud^
+||cfd-features.argotunnel.com^
+
+! --- [修正] API 滥用防护 ---
+||connect.facebook.net^
+||mqtt-mini.facebook.com^
+
+!=========================================
+! [Module 04] 🐦 X (Twitter) 行为分析阻断
+!=========================================
+! --- 广告与行为分析 ---
+||ads.twitter.com^
+||ads-api.twitter.com^
+||ad-service.twitter.com^
+||mobile.twitter.com/i/ads^
+||analytics.twitter.com^
+||p.twitter.com^
+||pixel.twitter.com^
+||scribe.twitter.com^
+||syndication.twitter.com^
+||legal.twitter.com^
+
+! --- 新域名防护 ---
+||ads.x.com^
+||analytics.x.com^
+||p.x.com^
+||pixel.x.com^
+||scribe.x.com^
+
+!=========================================
+! [Module 05] 📺 智能电视/盒子与小米系净化
+! 说明: 拦截开机广告、系统级推销与数据挖掘
+!=========================================
+! --- 电视/盒子开机与系统广告 ---
+||mitv.tracking.miui.com^
+||ad.mi.com^
+||api.ad.xiaomi.com^
+||ad1.xiaomi.com^
+||stat.pandora.xiaomi.com^
+||bss.pandora.xiaomi.com^
+||gallery.pandora.xiaomi.com^
+||mishop.pandora.xiaomi.com^
+||upgrade.mishop.pandora.xiaomi.com^
+||misc.pandora.xiaomi.com^
+||dvb.pandora.xiaomi.com^
+||jellyfish.pandora.xiaomi.com^
+||de.pandora.xiaomi.com^
+||b.netcheck.gallery.pandora.xiaomi.com^
+||staging.ai.api.xiaomi.com^
+||o2o.api.xiaomi.com^
+
+! --- GITV/视频关联广告 ---
+||msga.ptqy.gitv.tv^
+||bss.ptmi.gitv.tv^
+||static.dns.ptqy.gitv.tv^
+||auth.api.gitv.tv^
+||apigw-vrs.ptqy.gitv.tv^
+||bi.ptqy.gitv.tv^
+||gstat.ptmi.gitv.tv^
+||ad.hpplay.cn^
+||rp.hpplay.cn^
+
+! --- 手机端毒瘤 SDK/云相册 ---
+||galleryapi.micloud.xiaomi.net^
+||pfga0.market.xiaomi.com^
+||global.ad.xiaomi.com^
+||sdkconfig.ad.xiaomi.com^
+||tracking.miui.com^
+||data.mistat.xiaomi.com^
+||t[0-9]+\.a\.market\.xiaomi\.com^
+
+!=========================================
+! [Module 06] 🎬 国产视频、Google/YouTube 与跨应用追踪
+!=========================================
+! --- 腾讯/爱奇艺/优酷 (120秒广告特攻) ---
+||voipfinderrdsliveplay1.wxqcloud.qq.com^
+||voipfinderrdsliveplay2.wxqcloud.qq.com^
+||voipfinderrdsliveplay3.wxqcloud.qq.com^
+||hscdn.flv.wxqcloud.qq.com^
+||rcpc-sdk-access.m.qq.com^
+||adsmind.gdtimg.com^
+||gdtimg.com^
+||mi.gdt.qq.com^
+||info.ad.video.qq.com^
+||info.ad.v.qq.com^
+||cupid.ptqy.gitv.tv^
+||t7z.cupid.ptqy.gitv.tv^
+||ads.aplus.qiyi.com^
+||atm.youku.com^
+||iyes.youku.com^
+||livep.l.qq.com^
+
+! --- 搜狗/微信/阿里/微软 跨应用隐私与遥测追踪 ---
+||ws-keyboard.shouji.sogou.com^
+||input.shouji.sogou.com^
+||v2.get.sogou.com^
+||short.weixin.qq.com^
+||h-adashx.ut.taobao.com^
+||self.events.data.microsoft.com^$important
+
+! --- 拼多多 ---
+||adim.pinduoduo.com^
+||titan.pinduoduo.com^
+||images.pinduoduo.com^
+@@||pinduoduo.com^
+
+! --- Google & YouTube 广告接口 ---
+||ads.youtube.com^
+||adservice.google.com^
+||adservice.google.com.hk^
+||adservice.google.co.jp^
+||adservice.google.co.uk^
+||googleads.g.doubleclick.net^
+||pubads.g.doubleclick.net^
+||static.doubleclick.net^
+||ad.doubleclick.net^
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||www.googletagservices.com^
+||fundingchoicesmessages.google.com^
+||googleads.$~script,domain=~googleads.github.io
+||google.com/pagead/
+||static.doubleclick.net^$domain=youtube.com
+||youtube.com/get_midroll_
+||safebrowsing.googleapis-cn.com
+||doubleclick.net
+
+! --- 阻断 YouTube QUIC 协议以防止绕过过滤 ---
+||googlevideo.com^$dnstype=HTTPS
+||youtube.com^$dnstype=HTTPS
+||youtubei.googleapis.com^$dnstype=HTTPS
+
+!=========================================
+! [Module 07] ⚡ 快手 / 快手极速版 深度净化与防误杀
+! 说明: 拦截开屏广告、联盟推广与行为埋点，放行核心视频流与极速版任务接口
+!=========================================
+! --- 1. 开屏广告、商业推广与联盟分发 ---
+||ad.kwai.com^
+||ad.kuaishou.com^
+||ads.kuaishou.com^
+||adukwai.com^
+||open.e.kuaishou.com^
+||e.kuaishou.com^
+||cm.kwai.com^
+||cm.kuaishou.com^
+||gdfp.gifshow.com^
+||ad.gifshow.com^
+||ads.gifshow.com^
+
+! --- 2. 行为埋点、日志上报与个性化追踪 ---
+||ulog.kuaishou.com^
+||log-sdk.gifshow.com^
+||wlog.kuaishou.com^
+||log.kuaishou.com^
+||collector.kuaishou.com^
+||stat.kuaishou.com^
+||report.kuaishou.com^
+||az.kuaishou.com^
+||conv.kuaishou.com^
+
+! --- 3. 智能白名单（确保视频播放、评论、极速版金币任务正常） ---
+@@||api.kuaishou.com^
+@@||api.gifshow.com^
+@@||apissl.ksapisrv.com^
+@@||js2.a.yximgs.com^
+@@||tx2.a.yximgs.com^
+@@||ali2.a.yximgs.com^
+@@||v.m.chenzhongtech.com^
+@@||nebula.kuaishou.com^
+
+!=========================================
+! [Module 08] 🎮 腾讯 / 网易 / 小米渠道服 游戏综合配置
+! 覆盖: 英雄联盟 / WeGame / 王者荣耀 / 光遇(官服+小米渠道) / 第五人格(官服+小米渠道)
+!=========================================
+! ---------- 1. 拦截：游戏内弹窗广告与纯商业埋点 ----------
+||ads.lol.qq.com^
+||ads.pvp.qq.com^
+||ads.v.qq.com^
+||ads.game.qq.com^
+||ad.qq.com^
+||e.qq.com^
+||ogs.game.qq.com^
+||tam.cdn-go.cn^
+||aegis.qq.com^
+||pingfore.qq.com^
+||ads.163.com^
+||ad.163.com^
+||ads.netease.com^
+||da.netease.com^
+||analytics.163.com^
+||gm.163.com^
+||logs.netease.com^
+||impression.update.netease.com^
+
+! ---------- 2. 放行：腾讯系核心业务 (LOL / WeGame / 王者荣耀) ----------
+! 登录、安全验证与防沉迷
+@@||id.qq.com^
+@@||ptlogin2.qq.com^
+@@||aq.qq.com^
+@@||ssl.captcha.qq.com^
+@@||t.captcha.qq.com^
+@@||jiazhang.qq.com^
+! 英雄联盟 & WeGame
+@@||lol.qq.com^
+@@||wegame.com^
+@@||wegame.com.cn^
+@@||leagueoflegends.cn^
+@@||tgp.qq.com^
+@@||lpl.com.cn^
+! 王者荣耀 & 王者营地 & 游戏内微社区
+@@||pvp.qq.com^
+@@||camp.qq.com^
+@@||ingame.qq.com^
+@@||gamer.qq.com^
+@@||igame.qq.com^
+@@||gpcd.gtimg.cn^
+! 支付、道具城与心悦会员
+@@||pay.qq.com^
+@@||daoju.qq.com^
+@@||midasbuy.com^
+! 反作弊 ACE / MTP 与游戏安全组件
+@@||gamesafe.qq.com^
+@@||mtp.qq.com^
+@@||tqos.gamesafe.wegamex.com.hk^$important
+@@||down.safe.wegamex.com.hk^$important
+
+! ---------- 3. 放行：网易系核心业务 (光遇 / 第五人格 官网版) ----------
+! 网易通行证、账号安全与渠道服网关
+@@||reg.163.com^
+@@||mima.163.com^
+@@||dl.reg.163.com^
+@@||unisdk.update.netease.com^
+@@||g.163.com^
+@@||ds.163.com^
+@@||cg.163.com^
+! 网易支付与充值网关
+@@||pay.163.com^
+@@||epay.163.com^
+! 光遇 (Sky) 专属网关、星盘社交与国际服鉴权
+@@||sky.163.com^
+@@||g78.gdl.netease.com^
+@@||thatskygame.com^
+@@||radiance.thatgamecompany.com^
+! 第五人格 (Identity V) 专属网关与对局匹配
+@@||id5.163.com^
+@@||ivl.163.com^
+@@||g37.gdl.netease.com^
+! 网易游戏通用连接与易盾反作弊
+@@||game.netease.com^
+@@||gws.netease.com^
+@@||nos.netease.com^
+@@||nsafe.netease.com^
+@@||dun.163.com^
+
+! ---------- 4. 放行：小米游戏中心 & 小米渠道服联运 SDK ----------
+! 小米账号单点登录、实名认证、防沉迷与游戏中心联运接口
+@@||account.xiaomi.com^
+@@||login.xiaomi.com^
+@@||api.account.xiaomi.com^
+@@||mis.g.mi.com^
+@@||game.xiaomi.com^
+@@||g.mi.com^
+@@||migc.g.mi.com^
+@@||app.migc.xiaomi.com^
+@@||sdk.g.mi.com^
+@@||pay.xiaomi.com^
+@@||mibi.xiaomi.com^
+@@||f1.market.xiaomi.com^
+@@||f2.market.xiaomi.com^
+@@||f3.market.xiaomi.com^
+@@||f4.market.xiaomi.com^
+@@||f5.market.xiaomi.com^
+
+! ---------- 5. 放行：游戏共用底层服务 (CDN / 补丁更新 / 加速器) ----------
+@@||gtimg.cn^
+@@||gtimg.com^
+@@||qpic.cn^
+@@||ossweb-img.qq.com^
+@@||img1.126.net^
+@@||img2.126.net^
+@@||img3.126.net^
+@@||img6.126.net^
+@@||down.qq.com^
+@@||update.qq.com^
+@@||dl_dir.qq.com^
+@@||dldir1.qq.com^
+@@||dldir1.qq.com.ghccms.com.cn^
+@@||werepository.com.cn^
+@@||dlied1.cdntips.net^
+@@||dlied6.cdntips.net^
+@@||dlied4.myapp.com^
+@@||update.163.com^
+@@||down.163.com^
+@@||gdl.netease.com^
+@@||ms.xunyou.com^$important
+@@||mobile.events.data.microsoft.com^$important
+@@||ffbuddy.com^
+@@||gotolink.net^
+
+!=========================================
+! [Module 09] 🖨️ 局域网设备与佳能打印机/扫描放行
+!=========================================
+! --- 1. 局域网设备发现与本地域名反向解析 ---
+@@||_scanner._tcp.local^
+@@||_uscans._tcp.local^
+@@||_uscan._tcp.local^
+@@||_ipp._tcp.local^
+@@||_ipps._tcp.local^
+@@||_canon-bjnp._tcp.local^
+@@||in-addr.arpa^$dnstype=PTR
+@@||ip6.arpa^$dnstype=PTR
+
+! --- 2. 佳能 PIXMA Cloud Link / 远程扫描核心鉴权 ---
+@@||ugp01.c-ij.com^
+@@||auth.c-ij.com^
+@@||api.c-ij.com^
+@@||gateway.c-ij.com^
+@@||mps.c-ij.com^
+@@||ws.c-ij.com^
+@@||relay.c-ij.com^
+@@||canon-ij.com^
+
+! --- 3. 微信小程序 / 手机端远程打印与扫描网关 ---
+@@||mp.canon.com.cn^
+@@||cloudprint.canon.com.cn^
+@@||api.canon.com.cn^
+
+!=========================================
+! [Module 10] 🚑 智能白名单 (生命维持系统)
+! 说明: 防止误杀关键服务，确保 Google 验证、IoT 设备与小米天气存活
+!=========================================
+! --- Google 账户验证与推送 ---
+@@||accounts.google.com^
+@@||googleapis.com^
+@@||fcm.googleapis.com^
+@@||mtalk.google.com^
+@@||clientservices.googleapis.com^
+@@||gstatic.com^
+@@||play.google.com^
+
+! --- Facebook / 抖音 视频播放保障 ---
+@@||video.xx.fbcdn.net^
+@@||scontent.xx.fbcdn.net^
+@@||pull-hls-t6.douyincdn.com^
+@@||pull-flv-l26.douyincdn.com^
+@@||aweme.snssdk.com^
+
+! --- Twitter 短链接与媒体 ---
+@@||t.co^
+@@||api.twitter.com^
+@@||api.x.com^
+@@||pbs.twimg.com^
+@@||video.twimg.com^
+
+! --- 小米 IoT 智能家居防掉线 ---
+@@||io.mi.com^
+@@||api.io.mi.com^
+@@||home.mi.com^
+@@||api.mijia.tech^
+@@||broker.mqtt.pandora.xiaomi.com^
+@@||ota.cdn.pandora.xiaomi.com^
+
+! --- 小米天气精准放行 (恢复实况、预警、生活指数与动态图标) ---
+@@||weatherapi.market.xiaomi.com^$important
+@@||weather.miui.com^$important
+@@||api.weather.miui.com^$important
+@@||wtradv.market.xiaomi.com^$important
+@@||adv.sec.miui.com^$important
+@@||cdn.cnbj1.fds.api.mi-img.com^$important
+@@||ts.market.mi-img.com^$important
+@@||geofence.sys.miui.com^$important
+@@||data.sec.miui.com^$important
+
+! --- 系统基础 / 微信 / 时间同步 ---
+@@||wx.qlogo.cn^
+@@||apd-pcdnwxnat.teg.tencent-cloud.net^
+@@||pool.ntp.org^
+@@||time.apple.com^
+@@||clients4.google.com^
