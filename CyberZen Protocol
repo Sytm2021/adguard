@@ -1,7 +1,7 @@
 !=========================================
 ! 📅 更新日期: 2026-12-11
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.1.4 (整合快手/极速版 & 全量去重版)
+! v=1.2.1 (整合快手/王者荣耀/光遇/第五人格/小米渠道服 + 全量去重版)
 !=========================================
 
 !=========================================
@@ -167,7 +167,6 @@
 
 ! --- 手机端毒瘤 SDK/云相册 ---
 ||galleryapi.micloud.xiaomi.net^
-||weatherapi.market.xiaomi.com^
 ||pfga0.market.xiaomi.com^
 ||global.ad.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
@@ -185,6 +184,8 @@
 ||hscdn.flv.wxqcloud.qq.com^
 ||rcpc-sdk-access.m.qq.com^
 ||adsmind.gdtimg.com^
+||gdtimg.com^
+||mi.gdt.qq.com^
 ||info.ad.video.qq.com^
 ||info.ad.v.qq.com^
 ||cupid.ptqy.gitv.tv^
@@ -194,11 +195,13 @@
 ||iyes.youku.com^
 ||livep.l.qq.com^
 
-! --- 搜狗/微信 跨应用隐私追踪 ---
+! --- 搜狗/微信/阿里/微软 跨应用隐私与遥测追踪 ---
 ||ws-keyboard.shouji.sogou.com^
 ||input.shouji.sogou.com^
 ||v2.get.sogou.com^
 ||short.weixin.qq.com^
+||h-adashx.ut.taobao.com^
+||self.events.data.microsoft.com^$important
 
 ! --- 拼多多 ---
 ||adim.pinduoduo.com^
@@ -260,11 +263,7 @@
 ||az.kuaishou.com^
 ||conv.kuaishou.com^
 
-! --- 3. 关联联盟广告补充 ---
-||gdtimg.com^
-||mi.gdt.qq.com^
-
-! --- 4. 智能白名单（确保视频播放、评论、极速版金币任务正常） ---
+! --- 3. 智能白名单（确保视频播放、评论、极速版金币任务正常） ---
 @@||api.kuaishou.com^
 @@||api.gifshow.com^
 @@||apissl.ksapisrv.com^
@@ -275,126 +274,129 @@
 @@||nebula.kuaishou.com^
 
 !=========================================
-! [Module 08] 🎮 腾讯 & 网易系游戏 综合配置 (拦截 + 放行)
+! [Module 08] 🎮 腾讯 / 网易 / 小米渠道服 游戏综合配置
+! 覆盖: 英雄联盟 / WeGame / 王者荣耀 / 光遇(官服+小米渠道) / 第五人格(官服+小米渠道)
 !=========================================
-! ---------- 拦截：腾讯/网易广告与数据上报 ----------
+! ---------- 1. 拦截：游戏内弹窗广告与纯商业埋点 ----------
 ||ads.lol.qq.com^
 ||ads.pvp.qq.com^
 ||ads.v.qq.com^
 ||ads.game.qq.com^
 ||ad.qq.com^
 ||e.qq.com^
-||ads.163.com^
-||ad.163.com^
-||ads.netease.com^
 ||ogs.game.qq.com^
 ||tam.cdn-go.cn^
 ||aegis.qq.com^
 ||pingfore.qq.com^
+||ads.163.com^
+||ad.163.com^
+||ads.netease.com^
 ||da.netease.com^
-||*.da.netease.com^
 ||analytics.163.com^
-||*.analytics.163.com^
 ||gm.163.com^
-||*.gm.163.com^
 ||logs.netease.com^
-||*.logs.netease.com^
+||impression.update.netease.com^
 
-! ---------- 放行：腾讯系核心业务链路 ----------
+! ---------- 2. 放行：腾讯系核心业务 (LOL / WeGame / 王者荣耀) ----------
+! 登录、安全验证与防沉迷
 @@||id.qq.com^
 @@||ptlogin2.qq.com^
-@@||xui.ptlogin2.qq.com^
 @@||aq.qq.com^
 @@||ssl.captcha.qq.com^
 @@||t.captcha.qq.com^
+@@||jiazhang.qq.com^
+! 英雄联盟 & WeGame
 @@||lol.qq.com^
-@@||*.lol.qq.com^
-@@||pvp.qq.com^
-@@||*.pvp.qq.com^
 @@||wegame.com^
-@@||*.wegame.com^
 @@||wegame.com.cn^
-@@||*.wegame.com.cn^
 @@||leagueoflegends.cn^
-@@||*.leagueoflegends.cn^
 @@||tgp.qq.com^
-@@||*.tgp.qq.com^
 @@||lpl.com.cn^
+! 王者荣耀 & 王者营地 & 游戏内微社区
+@@||pvp.qq.com^
+@@||camp.qq.com^
+@@||ingame.qq.com^
 @@||gamer.qq.com^
-@@||*.gamer.qq.com^
+@@||igame.qq.com^
+@@||gpcd.gtimg.cn^
+! 支付、道具城与心悦会员
 @@||pay.qq.com^
-@@||*.pay.qq.com^
 @@||daoju.qq.com^
-@@||*.daoju.qq.com^
+@@||midasbuy.com^
+! 反作弊 ACE / MTP 与游戏安全组件
 @@||gamesafe.qq.com^
-@@||*.gamesafe.qq.com^
-@@||ace.gamesafe.qq.com^
-@@||tqos.gamesafe.qq.com^
+@@||mtp.qq.com^
 @@||tqos.gamesafe.wegamex.com.hk^$important
 @@||down.safe.wegamex.com.hk^$important
 
-! ---------- 放行：网易系核心业务链路 ----------
+! ---------- 3. 放行：网易系核心业务 (光遇 / 第五人格 官网版) ----------
+! 网易通行证、账号安全与渠道服网关
 @@||reg.163.com^
-@@||*.reg.163.com^
-@@||api.mima.163.com^
 @@||mima.163.com^
 @@||dl.reg.163.com^
-@@||sky.163.com^
-@@||*.sky.163.com^
-@@||id5.163.com^
-@@||*.id5.163.com^
-@@||ivl.163.com^
-@@||*.ivl.163.com^
+@@||unisdk.update.netease.com^
 @@||g.163.com^
-@@||*.g.163.com^
 @@||ds.163.com^
-@@||*.ds.163.com^
 @@||cg.163.com^
-@@||*.cg.163.com^
+! 网易支付与充值网关
 @@||pay.163.com^
-@@||*.pay.163.com^
 @@||epay.163.com^
-@@||*.epay.163.com^
+! 光遇 (Sky) 专属网关、星盘社交与国际服鉴权
+@@||sky.163.com^
+@@||g78.gdl.netease.com^
+@@||thatskygame.com^
+@@||radiance.thatgamecompany.com^
+! 第五人格 (Identity V) 专属网关与对局匹配
+@@||id5.163.com^
+@@||ivl.163.com^
+@@||g37.gdl.netease.com^
+! 网易游戏通用连接与易盾反作弊
 @@||game.netease.com^
-@@||*.game.netease.com^
-@@||nsafe.netease.com^
-@@||*.nsafe.netease.com^
-
-! ---------- 放行：游戏共用底层服务 (CDN/更新/加速器) ----------
-@@||gtimg.cn^
-@@||*.gtimg.cn^
-@@||gtimg.com^
-@@||*.gtimg.com^
-@@||qpic.cn^
-@@||*.qpic.cn^
-@@||game.gtimg.cn^
-@@||ossweb-img.qq.com^
-@@||nos.netease.com^
-@@||*.nos.netease.com^
 @@||gws.netease.com^
-@@||*.gws.netease.com^
+@@||nos.netease.com^
+@@||nsafe.netease.com^
+@@||dun.163.com^
+
+! ---------- 4. 放行：小米游戏中心 & 小米渠道服联运 SDK ----------
+! 小米账号单点登录、实名认证、防沉迷与游戏中心联运接口
+@@||account.xiaomi.com^
+@@||login.xiaomi.com^
+@@||api.account.xiaomi.com^
+@@||mis.g.mi.com^
+@@||game.xiaomi.com^
+@@||g.mi.com^
+@@||migc.g.mi.com^
+@@||app.migc.xiaomi.com^
+@@||sdk.g.mi.com^
+@@||pay.xiaomi.com^
+@@||mibi.xiaomi.com^
+@@||f1.market.xiaomi.com^
+@@||f2.market.xiaomi.com^
+@@||f3.market.xiaomi.com^
+@@||f4.market.xiaomi.com^
+@@||f5.market.xiaomi.com^
+
+! ---------- 5. 放行：游戏共用底层服务 (CDN / 补丁更新 / 加速器) ----------
+@@||gtimg.cn^
+@@||gtimg.com^
+@@||qpic.cn^
+@@||ossweb-img.qq.com^
 @@||img1.126.net^
-@@||*.img1.126.net^
 @@||img2.126.net^
-@@||*.img2.126.net^
 @@||img3.126.net^
-@@||*.img3.126.net^
 @@||img6.126.net^
-@@||*.img6.126.net^
 @@||down.qq.com^
 @@||update.qq.com^
 @@||dl_dir.qq.com^
 @@||dldir1.qq.com^
 @@||dldir1.qq.com.ghccms.com.cn^
 @@||werepository.com.cn^
-@@||update.163.com^
-@@||*.update.163.com^
-@@||down.163.com^
-@@||*.down.163.com^
 @@||dlied1.cdntips.net^
-@@||*.dlied1.cdntips.net^
 @@||dlied6.cdntips.net^
-@@||*.dlied6.cdntips.net^
+@@||dlied4.myapp.com^
+@@||update.163.com^
+@@||down.163.com^
+@@||gdl.netease.com^
 @@||ms.xunyou.com^$important
 @@||mobile.events.data.microsoft.com^$important
 @@||ffbuddy.com^
@@ -469,11 +471,6 @@
 @@||api.weather.miui.com^$important
 @@||wtradv.market.xiaomi.com^$important
 @@||adv.sec.miui.com^$important
-@@||f1.market.xiaomi.com^$important
-@@||f2.market.xiaomi.com^$important
-@@||f3.market.xiaomi.com^$important
-@@||f4.market.xiaomi.com^$important
-@@||f5.market.xiaomi.com^$important
 @@||cdn.cnbj1.fds.api.mi-img.com^$important
 @@||ts.market.mi-img.com^$important
 @@||geofence.sys.miui.com^$important
