@@ -1,7 +1,7 @@
 !=========================================
 ! 📅 更新日期: 2026-12-11
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-!v=1.0
+!v=1.1
 !=========================================
 
 !=========================================
@@ -448,12 +448,20 @@
 ||youtubei.googleapis.com^$dnstype=HTTPS
 @@||weatherapi.market.xiaomi.com^$important
 @@||data.mistat.xiaomi.com^$important
+
 ! =====================================================================
-! 小米天气 AdGuard Home 精细化规则（防误杀生活指数 + 精准去广告）
+! 全量放行小米天气（解决生活指数、穿衣、降雨提醒无法加载问题）
 ! =====================================================================
 
-! ----------------- 1. 核心功能与生活指数强力放行 -----------------
-! 使用 $important 确保优先级高于所有第三方订阅黑名单，防止生活指数白屏/消失
+! 1. 小米天气核心与生活指数、资讯流接口全放行
+@@||https://xiaomi.com^$important
+@@||https://xiaomi.com^$important
+@@||https://miui.com^$important
+@@||https://miui.com^$important
+@@||https://miui.com^$important
+@@||https://miui.com^$important
+
+! 2. 小米天气图标、图片 CDN 与静态资源全放行
 @@||https://xiaomi.com^$important
 @@||https://xiaomi.com^$important
 @@||https://xiaomi.com^$important
@@ -463,45 +471,17 @@
 @@||https://xiaomi.com^$important
 @@||https://xiaomi.com^$important
 @@||https://xiaomi.com^$important
-@@||https://xiaomi.com^$important
-@@||https://xiaomi.com^$important
-@@||https://xiaomi.com^$important
-@@||https://xiaomi.com^$important
-@@||https://xiaomi.com^$important
+@@||https://mi-img.com^$important
+@@||https://mi-img.com^$important
+
+! 3. 定位、配置下发与基础校验接口全放行（部分生活指数依赖配置下发）
 @@||https://xiaomi.com^$important
 @@||https://xiaomi.com^$important
 @@||https://mi.com^$important
+@@||https://mi.com^$important
+@@||https://miui.com^$important
+@@||https://miui.com^$important
 @@||https://miui.com^$important
 
-! ----------------- 2. 商业广告联盟精准拦截 -----------------
-! 拦截开屏广告、横幅广告、插屏广告
-||https://xiaomi.com^
-||https://xiaomi.com^
-||https://mi.com^
-||https://xiaomi.com^
-||https://xiaomi.com^
-||https://xiaomi.com^
-||https://xiaomi.com^
-||https://xiaomi.com^
-||https://xiaomi.com^
-
-! ----------------- 3. 信息流与推广内容拦截 -----------------
-! 拦截天气底部资讯流、推荐卡片及系统推广
-||https://miui.com^
-||https://miui.com^
-||https://miui.com^
-||https://mi.com^
-||https://xiaomi.com^
-||https://miui.com^
-||https://miui.com^
-||https://miui.com^
-
-! ----------------- 4. 后台行为追踪与打点拦截 -----------------
-! 减少后台唤醒与日志上报（注意：保留了上方白名单中的 data.mistat 以防部分接口校验失败）
-||https://miui.com^
-||https://miui.com^
-||https://xiaomi.com^
-||sentry.d.xiaomi.net^
-||https://xiaomi.com^
 
 
