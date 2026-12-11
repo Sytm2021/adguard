@@ -254,3 +254,233 @@
 @@||pool.ntp.org^
 @@||time.apple.com^
 @@||clients4.google.com^
+! ==========================================
+! 腾讯 & 网易系游戏 终极综合配置 (放行 + 拦截)
+! 适用环境：AdGuard Home v1.0.1
+! ==========================================
+! ==========================================
+! 【第一部分：放行】核心业务链路 (腾讯系)
+! ==========================================
+! ---------- 账号登录与验证 (QQ/微信) ----------
+@@||id.qq.com^
+@@||ptlogin2.qq.com^
+@@||xui.ptlogin2.qq.com^
+@@||aq.qq.com^
+@@||ssl.captcha.qq.com^
+@@||t.captcha.qq.com^
+! ---------- 游戏核心与官网 ----------
+@@||lol.qq.com^
+@@||*.lol.qq.com^
+@@||pvp.qq.com^
+@@||*.pvp.qq.com^
+@@||wegame.com^
+@@||*.wegame.com^
+@@||wegame.com.cn^
+@@||*.wegame.com.cn^
+@@||leagueoflegends.cn^
+@@||*.leagueoflegends.cn^
+@@||tgp.qq.com^
+@@||*.tgp.qq.com^
+@@||lpl.com.cn^
+@@||gamer.qq.com^
+@@||*.gamer.qq.com^
+! ---------- 支付充值与道具商城 ----------
+@@||pay.qq.com^
+@@||*.pay.qq.com^
+@@||daoju.qq.com^
+@@||*.daoju.qq.com^
+! ---------- 反作弊 ACE 与安全组件 ----------
+@@||gamesafe.qq.com^
+@@||*.gamesafe.qq.com^
+@@||ace.gamesafe.qq.com^
+@@||tqos.gamesafe.qq.com^
+@@||tqos.gamesafe.wegamex.com.hk^$important
+@@||down.safe.wegamex.com.hk^$important
+! ==========================================
+! 【第二部分：放行】核心业务链路 (网易系)
+! ==========================================
+! ---------- 账号登录与验证 (网易通行证) ----------
+@@||reg.163.com^
+@@||*.reg.163.com^
+@@||api.mima.163.com^
+@@||mima.163.com^
+@@||dl.reg.163.com^
+! ---------- 游戏核心与官网 (光遇 & 第五人格) ----------
+@@||sky.163.com^
+@@||*.sky.163.com^
+@@||id5.163.com^
+@@||*.id5.163.com^
+@@||ivl.163.com^
+@@||*.ivl.163.com^
+@@||g.163.com^
+@@||*.g.163.com^
+@@||ds.163.com^
+@@||*.ds.163.com^
+@@||cg.163.com^
+@@||*.cg.163.com^
+! ---------- 支付充值 (网易支付) ----------
+@@||pay.163.com^
+@@||*.pay.163.com^
+@@||epay.163.com^
+@@||*.epay.163.com^
+! ---------- 网易安全与反作弊组件 ----------
+@@||game.netease.com^
+@@||*.game.netease.com^
+@@||nsafe.netease.com^
+@@||*.nsafe.netease.com^
+! ==========================================
+! 【第三部分：放行】共用底层服务 (CDN/更新/第三方)
+! ==========================================
+! ---------- 腾讯 CDN 静态资源 ----------
+@@||gtimg.cn^
+@@||*.gtimg.cn^
+@@||gtimg.com^
+@@||*.gtimg.com^
+@@||qpic.cn^
+@@||*.qpic.cn^
+@@||game.gtimg.cn^
+@@||ossweb-img.qq.com^
+! ---------- 网易 CDN 静态资源 ----------
+@@||nos.netease.com^
+@@||*.nos.netease.com^
+@@||gws.netease.com^
+@@||*.gws.netease.com^
+@@||img1.126.net^
+@@||*.img1.126.net^
+@@||img2.126.net^
+@@||*.img2.126.net^
+@@||img3.126.net^
+@@||*.img3.126.net^
+@@||img6.126.net^
+@@||*.img6.126.net^
+! ---------- 客户端更新与下载分发 (腾讯) ----------
+@@||down.qq.com^
+@@||update.qq.com^
+@@||dl_dir.qq.com^
+@@||dldir1.qq.com^
+@@||dldir1.qq.com.ghccms.com.cn^
+@@||werepository.com.cn^
+! ---------- 客户端更新与下载分发 (网易) ----------
+@@||update.163.com^
+@@||*.update.163.com^
+@@||down.163.com^
+@@||*.down.163.com^
+@@||dlied1.cdntips.net^
+@@||*.dlied1.cdntips.net^
+@@||dlied6.cdntips.net^
+@@||*.dlied6.cdntips.net^
+! ---------- 第三方加速与系统遥测 ----------
+@@||ms.xunyou.com^$important
+@@||mobile.events.data.microsoft.com^$important
+@@||ffbuddy.com^
+@@||gotolink.net^
+! ==========================================
+! 【第四部分：拦截】广告弹窗与数据上报
+! ==========================================
+! ---------- 拦截：腾讯系广告与弹窗 ----------
+||ads.lol.qq.com^
+||ads.pvp.qq.com^
+||ads.v.qq.com^
+||ads.game.qq.com^
+||ad.qq.com^
+||e.qq.com^
+! ---------- 拦截：网易系广告与弹窗 ----------
+||ads.163.com^
+||ad.163.com^
+||ads.netease.com^
+! ---------- 拦截：腾讯系数据上报与监控 ----------
+||ogs.game.qq.com^
+||tam.cdn-go.cn^
+||aegis.qq.com^
+||pingfore.qq.com^
+! ---------- 拦截：网易系数据上报与监控 ----------
+||da.netease.com^
+||*.da.netease.com^
+||analytics.163.com^
+||*.analytics.163.com^
+||gm.163.com^
+||*.gm.163.com^
+||logs.netease.com^
+||*.logs.netease.com^
+! ---------- YouTube ----------
+||googleads.$~script,domain=~googleads.github.io
+||google.com/pagead/
+||static.doubleclick.net^$domain=youtube.com
+||youtube.com/get_midroll_
+||safebrowsing.googleapis-cn.com
+||doubleclick.net
+! === 1. 局域网设备发现与本地域名反向解析（必须，否则驱动/App搜不到机器） ===
+@@||_scanner._tcp.local^
+@@||_uscans._tcp.local^
+@@||_uscan._tcp.local^
+@@||_ipp._tcp.local^
+@@||_ipps._tcp.local^
+@@||_canon-bjnp._tcp.local^
+@@||in-addr.arpa^$dnstype=PTR
+@@||ip6.arpa^$dnstype=PTR
+! === 2. 佳能 PIXMA Cloud Link / 远程扫描核心鉴权与传输域名 ===
+@@||ugp01.c-ij.com^
+@@||auth.c-ij.com^
+@@||api.c-ij.com^
+@@||gateway.c-ij.com^
+@@||mps.c-ij.com^
+@@||ws.c-ij.com^
+@@||relay.c-ij.com^
+@@||canon-ij.com^
+! === 3. 微信小程序 / 手机端远程打印与扫描网关（如使用小程序扫描需开启） ===
+@@||mp.canon.com.cn^
+@@||cloudprint.canon.com.cn^
+@@||api.canon.com.cn^
+! === 1. 纯广告接口与竞价系统 ===
+!====YouTube====
+||ads.youtube.com^
+||adservice.google.com^
+||adservice.google.com.hk^
+||adservice.google.co.jp^
+||adservice.google.co.uk^
+||googleads.g.doubleclick.net^
+||pubads.g.doubleclick.net^
+||static.doubleclick.net^
+||ad.doubleclick.net^
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||www.googletagservices.com^
+||fundingchoicesmessages.google.com^
+! === 2. 阻断 QUIC 协议以防止绕过过滤 ===
+||googlevideo.com^$dnstype=HTTPS
+||youtube.com^$dnstype=HTTPS
+||youtubei.googleapis.com^$dnstype=HTTPS
+@@||weatherapi.market.xiaomi.com^$important
+@@||data.mistat.xiaomi.com^$important
+! ================= 1. 核心数据放行（防止白屏与误杀） =================
+! 实时天气、逐小时预报及预警数据核心接口
+@@||weatherapi.market.xiaomi.com^
+
+! 穿衣、出行、限行、洗车等生活指数与二级页面接口（很多第三方订阅规则会误杀此域名）
+@@||wtradv.market.xiaomi.com^
+
+! 城市定位与地理编码服务
+@@||https://xiaomi.com^
+
+! ================= 2. 广告与追踪精准拦截 =================
+! 小米商业广告联盟核心域名（拦截开屏、信息流横幅、插屏广告）
+||https://xiaomi.com^
+||https://xiaomi.com^
+||https://mi.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+
+! 小米天气及系统应用内嵌信息流与推广内容
+||https://xiaomi.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+
+! 行为追踪与打点上报（不影响天气功能，减少后台唤醒与数据上传）
+||https://miui.com^
+||https://xiaomi.com^
+||https://xiaomi.com^
+||sentry.d.xiaomi.net^
+
