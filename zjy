@@ -1,7 +1,7 @@
 !=========================================
 ! 📅 更新日期: 2026-12-12
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.2.3 (整合快手HTTP-DNS拦截与磁力引擎补充规则 + 苹果/小米/微信精细化白名单 + 手机端防广告方案备注)
+! v=1.2.4 (整合快手HTTP-DNS拦截 + 海康威视/Mac/Windows/小米IoT/办公ERP精细化白名单 + 清理无效路径规则)
 !=========================================
 
 !=========================================
@@ -84,7 +84,6 @@
 ||ads.facebook.com^
 ||audience_network.facebook.com^
 ||pixel.facebook.com^
-||mobile.facebook.com/ad_placements^
 ||lm.facebook.com^
 ||ice.facebook.com^
 
@@ -117,7 +116,6 @@
 ||ads.twitter.com^
 ||ads-api.twitter.com^
 ||ad-service.twitter.com^
-||mobile.twitter.com/i/ads^
 ||analytics.twitter.com^
 ||p.twitter.com^
 ||pixel.twitter.com^
@@ -224,11 +222,9 @@
 ||www.googletagservices.com^
 ||fundingchoicesmessages.google.com^
 ||googleads.$~script,domain=~googleads.github.io
-||google.com/pagead/
 ||static.doubleclick.net^$domain=youtube.com
-||youtube.com/get_midroll_
-||safebrowsing.googleapis-cn.com
-||doubleclick.net
+||safebrowsing.googleapis-cn.com^
+||doubleclick.net^
 
 ! --- 阻断 YouTube QUIC 协议以防止绕过过滤 ---
 ||googlevideo.com^$dnstype=HTTPS
@@ -251,7 +247,6 @@
 ||gdfp.gifshow.com^
 ||ad.gifshow.com^
 ||ads.gifshow.com^
-! [新增] 磁力引擎、商业推广与联盟补充域名
 ||adx.kuaishou.com^
 ||adx-api.kuaishou.com^
 ||ssp.kuaishou.com^
@@ -319,39 +314,33 @@
 ||impression.update.netease.com^
 
 ! ---------- 2. 放行：腾讯系核心业务 (LOL / WeGame / 王者荣耀) ----------
-! 登录、安全验证与防沉迷
 @@||id.qq.com^
 @@||ptlogin2.qq.com^
 @@||aq.qq.com^
 @@||ssl.captcha.qq.com^
 @@||t.captcha.qq.com^
 @@||jiazhang.qq.com^
-! 英雄联盟 & WeGame
 @@||lol.qq.com^
 @@||wegame.com^
 @@||wegame.com.cn^
 @@||leagueoflegends.cn^
 @@||tgp.qq.com^
 @@||lpl.com.cn^
-! 王者荣耀 & 王者营地 & 游戏内微社区
 @@||pvp.qq.com^
 @@||camp.qq.com^
 @@||ingame.qq.com^
 @@||gamer.qq.com^
 @@||igame.qq.com^
 @@||gpcd.gtimg.cn^
-! 支付、道具城与心悦会员
 @@||pay.qq.com^
 @@||daoju.qq.com^
 @@||midasbuy.com^
-! 反作弊 ACE / MTP 与游戏安全组件
 @@||gamesafe.qq.com^
 @@||mtp.qq.com^
 @@||tqos.gamesafe.wegamex.com.hk^$important
 @@||down.safe.wegamex.com.hk^$important
 
 ! ---------- 3. 放行：网易系核心业务 (光遇 / 第五人格 官网版) ----------
-! 网易通行证、账号安全与渠道服网关
 @@||reg.163.com^
 @@||mima.163.com^
 @@||dl.reg.163.com^
@@ -359,19 +348,15 @@
 @@||g.163.com^
 @@||ds.163.com^
 @@||cg.163.com^
-! 网易支付与充值网关
 @@||pay.163.com^
 @@||epay.163.com^
-! 光遇 (Sky) 专属网关、星盘社交与国际服鉴权
 @@||sky.163.com^
 @@||g78.gdl.netease.com^
 @@||thatskygame.com^
 @@||radiance.thatgamecompany.com^
-! 第五人格 (Identity V) 专属网关与对局匹配
 @@||id5.163.com^
 @@||ivl.163.com^
 @@||g37.gdl.netease.com^
-! 网易游戏通用连接与易盾反作弊
 @@||game.netease.com^
 @@||gws.netease.com^
 @@||nos.netease.com^
@@ -379,7 +364,6 @@
 @@||dun.163.com^
 
 ! ---------- 4. 放行：小米游戏中心 & 小米渠道服联运 SDK ----------
-! 小米账号单点登录、实名认证、防沉迷与游戏中心联运接口
 @@||account.xiaomi.com^
 @@||login.xiaomi.com^
 @@||api.account.xiaomi.com^
@@ -453,40 +437,64 @@
 
 !=========================================
 ! [Module 10] 🚑 智能白名单 (生命维持系统)
-! 说明: 防止误杀关键服务，确保 Google 验证、IoT 设备与小米天气存活
+! 覆盖: 海康威视监控 / Mac & iOS / Windows / 小米智能家居 / 微信 / 办公ERP
 !=========================================
-! --- Google 账户验证与推送 ---
-@@||accounts.google.com^
-@@||googleapis.com^
-@@||fcm.googleapis.com^
-@@||mtalk.google.com^
-@@||clientservices.googleapis.com^
-@@||gstatic.com^
-@@||play.google.com^
+! --- 1. 海康威视监控 & 萤石云 (防监控离线、画面卡顿与告警延迟) ---
+@@||ys7.com^
+@@||ezvizlife.com^
+@@||hikvision.com^
+@@||hik-connect.com^
+@@||hikmall.com^
 
-! --- Facebook / 抖音 视频播放保障 ---
-@@||video.xx.fbcdn.net^
-@@||scontent.xx.fbcdn.net^
-@@||pull-hls-t6.douyincdn.com^
-@@||pull-flv-l26.douyincdn.com^
-@@||aweme.snssdk.com^
+! --- 2. 苹果电脑 (macOS) & 苹果手机 (iOS) 核心通信与证书验证 ---
+! 防止 Mac 打开第三方软件时验证证书卡死（图标在程序坞一直跳动）
+@@||ocsp.apple.com^
+@@||ocsp2.apple.com^
+@@||valid.apple.com^
+! 推送通知、网络检测、iCloud 同步与 App Store 下载
+@@||push.apple.com^
+@@||init.push.apple.com^
+@@||courier.push.apple.com^
+@@||captive.apple.com^
+@@||gs.apple.com^
+@@||mesu.apple.com^
+@@||swscan.apple.com^
+@@||swcdn.apple.com^
+@@||icloud.com^
+@@||icloud-content.com^
+@@||mzstatic.com^
 
-! --- Twitter 短链接与媒体 ---
-@@||t.co^
-@@||api.twitter.com^
-@@||api.x.com^
-@@||pbs.twimg.com^
-@@||video.twimg.com^
+! --- 3. Windows 电脑网络连通性检测 (防右下角误报“小地球/无Internet”) ---
+@@||msftconnecttest.com^
+@@||msftncsi.com^
+@@||dns.msftncsi.com^
+@@||ipv6.msftconnecttest.com^
+@@||time.windows.com^
 
-! --- 小米 IoT 智能家居防掉线 ---
+! --- 4. 小米 IoT 智能家居 & 系统核心防掉线 ---
 @@||io.mi.com^
 @@||api.io.mi.com^
 @@||home.mi.com^
 @@||api.mijia.tech^
+@@||ot.io.mi.com^
+@@||ott.io.mi.com^
+@@||api.miwifi.com^
+@@||s.miwifi.com^
 @@||broker.mqtt.pandora.xiaomi.com^
 @@||ota.cdn.pandora.xiaomi.com^
+! 小米系统推送 (MiPush) 与基础服务
+@@||xmpush.xiaomi.com^
+@@||resolver.msg.xiaomi.net^
+@@||cn.app.chat.xiaomi.net^
+@@||ntp.api.bz^
+@@||connect.rom.miui.com^
+@@||time.miui.com^
+@@||update.miui.com^
+@@||app.market.xiaomi.com^
+@@||file.market.xiaomi.com^
+@@||i.mi.com^
 
-! --- 小米天气精准放行 (恢复实况、预警、生活指数与动态图标) ---
+! --- 5. 小米天气精准放行 (恢复实况、预警、生活指数与动态图标) ---
 @@||weatherapi.market.xiaomi.com^$important
 @@||weather.miui.com^$important
 @@||api.weather.miui.com^$important
@@ -497,45 +505,47 @@
 @@||geofence.sys.miui.com^$important
 @@||data.sec.miui.com^$important
 
-! --- Apple 推送与基础连通性精细化白名单 ---
-@@||push.apple.com^
-@@||init.push.apple.com^
-@@||courier.push.apple.com^
-@@||captive.apple.com^
-
-! --- 微信 (WeChat) 核心通信与基础业务精细化白名单 ---
-! 文本/语音长连接与消息收发网关 (防顶部一直显示“连接中”或消息延迟)
+! --- 6. 微信 (WeChat) 核心通信与基础业务精细化白名单 ---
 @@||szshort.weixin.qq.com^
 @@||szlong.weixin.qq.com^
 @@||extshort.weixin.qq.com^
 @@||long.weixin.qq.com^
-! 微信登录、扫码鉴权与网页/小程序基础框架
 @@||login.weixin.qq.com^
 @@||mp.weixin.qq.com^
 @@||res.wx.qq.com^
 @@||open.weixin.qq.com^
-! 朋友圈图片/视频与文件传输 CDN
 @@||mmsns.qpic.cn^
 @@||wx.qlogo.cn^
 @@||shmmsns.qpic.cn^
 @@||apd-pcdnwxnat.teg.tencent-cloud.net^
 
-! --- 小米 (MIUI / 澎湃OS) 系统核心与防掉线精细化白名单 ---
-! 系统推送 (MiPush) 防止后台收不到消息
-@@||xmpush.xiaomi.com^
-@@||resolver.msg.xiaomi.net^
-@@||cn.app.chat.xiaomi.net^
-! 系统时间同步、网络状态检测与定位辅助
-@@||ntp.api.bz^
-@@||connect.rom.miui.com^
-@@||time.miui.com^
-! 系统更新、应用商店下载与云服务同步 (不含商业推广位)
-@@||update.miui.com^
-@@||app.market.xiaomi.com^
-@@||file.market.xiaomi.com^
-@@||i.mi.com^
+! --- 7. 企业办公 ERP 系统放行 (成都九建) ---
+@@||builderp.cn^$important
 
-! --- 系统基础与全球时间同步 ---
+! --- 8. Google 账户验证与推送 ---
+@@||accounts.google.com^
+@@||googleapis.com^
+@@||fcm.googleapis.com^
+@@||mtalk.google.com^
+@@||clientservices.googleapis.com^
+@@||gstatic.com^
+@@||play.google.com^
+
+! --- 9. Facebook / 抖音 视频播放保障 ---
+@@||video.xx.fbcdn.net^
+@@||scontent.xx.fbcdn.net^
+@@||pull-hls-t6.douyincdn.com^
+@@||pull-flv-l26.douyincdn.com^
+@@||aweme.snssdk.com^
+
+! --- 10. Twitter 短链接与媒体 ---
+@@||t.co^
+@@||api.twitter.com^
+@@||api.x.com^
+@@||pbs.twimg.com^
+@@||video.twimg.com^
+
+! --- 11. 系统基础与全球时间同步 ---
 @@||pool.ntp.org^
 @@||time.apple.com^
 @@||clients4.google.com^
