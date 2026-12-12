@@ -1,7 +1,7 @@
 !=========================================
-! 📅 更新日期: 2026-12-11
+! 📅 更新日期: 2026-12-12
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.2.1 (整合快手/王者荣耀/光遇/第五人格/小米渠道服 + 全量去重版)
+! v=1.2.2 (整合快手HTTP-DNS拦截与磁力引擎补充规则 + 手机端防广告方案备注)
 !=========================================
 
 !=========================================
@@ -251,8 +251,29 @@
 ||gdfp.gifshow.com^
 ||ad.gifshow.com^
 ||ads.gifshow.com^
+! [新增] 磁力引擎、商业推广与联盟补充域名
+||adx.kuaishou.com^
+||adx-api.kuaishou.com^
+||ssp.kuaishou.com^
+||dsp.kuaishou.com^
+||cili.kuaishou.com^
+||promote.kuaishou.com^
+||business.kuaishou.com^
+||adtrack.kuaishou.com^
+||adstat.kuaishou.com^
+||adlog.kuaishou.com^
+||ad.yximgs.com^
+||ads.yximgs.com^
+||splash.kuaishou.com^
+||splash.gifshow.com^
 
-! --- 2. 行为埋点、日志上报与个性化追踪 ---
+! --- 2. 阻断快手内置 HTTP-DNS（防止绕过路由器 DNS 过滤） ---
+||httpdns.kuaishou.com^
+||httpdns.gifshow.com^
+||httpdns.kwai.com^
+||dns.kuaishou.com^
+
+! --- 3. 行为埋点、日志上报与个性化追踪 ---
 ||ulog.kuaishou.com^
 ||log-sdk.gifshow.com^
 ||wlog.kuaishou.com^
@@ -263,7 +284,7 @@
 ||az.kuaishou.com^
 ||conv.kuaishou.com^
 
-! --- 3. 智能白名单（确保视频播放、评论、极速版金币任务正常） ---
+! --- 4. 智能白名单（确保视频播放、评论、极速版金币任务正常） ---
 @@||api.kuaishou.com^
 @@||api.gifshow.com^
 @@||apissl.ksapisrv.com^
