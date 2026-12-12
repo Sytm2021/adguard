@@ -1,7 +1,7 @@
 !=========================================
 ! 📅 更新日期: 2026-12-12
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.2.2 (整合快手HTTP-DNS拦截与磁力引擎补充规则 + 手机端防广告方案备注)
+! v=1.2.3 (整合快手HTTP-DNS拦截与磁力引擎补充规则 + 苹果/小米/微信精细化白名单 + 手机端防广告方案备注)
 !=========================================
 
 !=========================================
@@ -497,9 +497,45 @@
 @@||geofence.sys.miui.com^$important
 @@||data.sec.miui.com^$important
 
-! --- 系统基础 / 微信 / 时间同步 ---
+! --- Apple 推送与基础连通性精细化白名单 ---
+@@||push.apple.com^
+@@||init.push.apple.com^
+@@||courier.push.apple.com^
+@@||captive.apple.com^
+
+! --- 微信 (WeChat) 核心通信与基础业务精细化白名单 ---
+! 文本/语音长连接与消息收发网关 (防顶部一直显示“连接中”或消息延迟)
+@@||szshort.weixin.qq.com^
+@@||szlong.weixin.qq.com^
+@@||extshort.weixin.qq.com^
+@@||long.weixin.qq.com^
+! 微信登录、扫码鉴权与网页/小程序基础框架
+@@||login.weixin.qq.com^
+@@||mp.weixin.qq.com^
+@@||res.wx.qq.com^
+@@||open.weixin.qq.com^
+! 朋友圈图片/视频与文件传输 CDN
+@@||mmsns.qpic.cn^
 @@||wx.qlogo.cn^
+@@||shmmsns.qpic.cn^
 @@||apd-pcdnwxnat.teg.tencent-cloud.net^
+
+! --- 小米 (MIUI / 澎湃OS) 系统核心与防掉线精细化白名单 ---
+! 系统推送 (MiPush) 防止后台收不到消息
+@@||xmpush.xiaomi.com^
+@@||resolver.msg.xiaomi.net^
+@@||cn.app.chat.xiaomi.net^
+! 系统时间同步、网络状态检测与定位辅助
+@@||ntp.api.bz^
+@@||connect.rom.miui.com^
+@@||time.miui.com^
+! 系统更新、应用商店下载与云服务同步 (不含商业推广位)
+@@||update.miui.com^
+@@||app.market.xiaomi.com^
+@@||file.market.xiaomi.com^
+@@||i.mi.com^
+
+! --- 系统基础与全球时间同步 ---
 @@||pool.ntp.org^
 @@||time.apple.com^
 @@||clients4.google.com^
