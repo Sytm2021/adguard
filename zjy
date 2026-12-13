@@ -1,7 +1,7 @@
 !=========================================
-! 📅 更新日期: 2026-12-12
+! 📅 更新日期: 2026-12-13
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.2.4 (整合快手HTTP-DNS拦截 + 海康威视/Mac/Windows/小米IoT/办公ERP精细化白名单 + 清理无效路径规则)
+! v=1.2.6 (整合快手HTTP-DNS拦截 + 海康威视/Mac/Windows/小米IoT/微信/办公ERP/jsonip精细化白名单 + 清理无效路径规则)
 !=========================================
 
 !=========================================
@@ -137,6 +137,9 @@
 ! --- 电视/盒子开机与系统广告 ---
 ||mitv.tracking.miui.com^
 ||ad.mi.com^
+||ad.miui.com^
+||api.ad.miui.com^
+||sdkconfig.ad.miui.com^
 ||api.ad.xiaomi.com^
 ||ad1.xiaomi.com^
 ||stat.pandora.xiaomi.com^
@@ -197,7 +200,10 @@
 ||ws-keyboard.shouji.sogou.com^
 ||input.shouji.sogou.com^
 ||v2.get.sogou.com^
-||short.weixin.qq.com^
+||wxsnsdy.wxs.qq.com^
+||wxsnsdythumb.wxs.qq.com^
+||badjs.weixinbridge.com^
+||log.weixin.qq.com^
 ||h-adashx.ut.taobao.com^
 ||self.events.data.microsoft.com^$important
 
@@ -450,8 +456,8 @@
 ! 防止 Mac 打开第三方软件时验证证书卡死（图标在程序坞一直跳动）
 @@||ocsp.apple.com^
 @@||ocsp2.apple.com^
-@@||valid.apple.com^
 ! 推送通知、网络检测、iCloud 同步与 App Store 下载
+@@||valid.apple.com^
 @@||push.apple.com^
 @@||init.push.apple.com^
 @@||courier.push.apple.com^
@@ -490,6 +496,11 @@
 @@||connect.rom.miui.com^
 @@||time.miui.com^
 @@||update.miui.com^
+@@||rom.miui.com^
+@@||bigota.d.miui.com^
+@@||hugeota.d.miui.com^
+@@||push.xiaomi.com^
+@@||api.zhuti.xiaomi.com^
 @@||app.market.xiaomi.com^
 @@||file.market.xiaomi.com^
 @@||i.mi.com^
@@ -506,14 +517,17 @@
 @@||data.sec.miui.com^$important
 
 ! --- 6. 微信 (WeChat) 核心通信与基础业务精细化白名单 ---
+@@||short.weixin.qq.com^
 @@||szshort.weixin.qq.com^
 @@||szlong.weixin.qq.com^
 @@||extshort.weixin.qq.com^
 @@||long.weixin.qq.com^
+@@||dns.weixin.qq.com^
 @@||login.weixin.qq.com^
 @@||mp.weixin.qq.com^
 @@||res.wx.qq.com^
 @@||open.weixin.qq.com^
+@@||servicewechat.com^
 @@||mmsns.qpic.cn^
 @@||wx.qlogo.cn^
 @@||shmmsns.qpic.cn^
@@ -545,7 +559,8 @@
 @@||pbs.twimg.com^
 @@||video.twimg.com^
 
-! --- 11. 系统基础与全球时间同步 ---
+! --- 11. 系统基础、全球时间同步与网络连通性检测 ---
 @@||pool.ntp.org^
 @@||time.apple.com^
 @@||clients4.google.com^
+@@||jsonip.com^$important
