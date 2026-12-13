@@ -1,11 +1,11 @@
 !=========================================
 ! 📅 更新日期: 2026-12-13
 ! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.3.5 
+! v=1.3.6 
 !=========================================
 
 !=========================================
-! [Module 01] 🎯 动态正则与广告特征匹配
+! [Module 01] 🎯 动态正则与广告/追踪特征匹配
 !=========================================
 ! --- 穿山甲/字节系 动态特征 ---
 /pangolin.*\.com/
@@ -36,8 +36,8 @@
 /^adeventtracker\.spotify\.com$/
 
 !=========================================
-! [Module 02] 🌪️ 字节系深度净化 (根域名毁灭 + 开屏/信息流广告)
-! 说明: 针对番茄小说、抖音极速版、今日头条的开屏广告、穿山甲联盟与日志回传
+! [Module 02] 🌪️ 字节系深度净化 (根域名毁灭 + 开屏/信息流广告 + 行为追踪)
+! 说明: 针对番茄小说、抖音极速版、今日头条的开屏广告、穿山甲联盟与设备指纹上报
 !=========================================
 ! --- 火山引擎与广告加速 ---
 ||vegslb.com^
@@ -57,7 +57,7 @@
 ||fqnovelvod.com^
 ||dig.bdurl.net^
 
-! --- 字节系核心控制与更新 ---
+! --- 字节系核心控制、更新与全量遥测追踪 ---
 ||bytescm.com^
 ||bytegecko.com^
 ||mcs.snssdk.com^
@@ -66,9 +66,14 @@
 ||log.snssdk.com^
 ||mon.snssdk.com^
 ||applog.snssdk.com^
+||applog-hl.snssdk.com^
 ||is.snssdk.com^
 ||ttwebview.com^
 ||ncdn.ttwebview.com^
+||log.bytedance.com^
+||mon.zijieapi.com^
+||log.zijieapi.com^
+||i.snssdk.com^$domain=~snssdk.com
 
 ! --- 穿山甲联盟、开屏广告与商业推广 ---
 ||lf-ad-nhs-pos.byteimg.com^
@@ -95,8 +100,8 @@
 ||tnc3-bjlgy.snssdk.com^
 
 !=========================================
-! [Module 03] 🚧 Meta (Facebook / Instagram) 逃逸封锁与广告净化
-! 说明: 封死 Fallback 备用通道、OHTTP 隧道与外部追踪像素
+! [Module 03] 🚧 Meta (Facebook / Instagram) 逃逸封锁与广告追踪净化
+! 说明: 封死 Fallback 备用通道、OHTTP 隧道与跨站追踪像素
 !=========================================
 ! --- [核心] 广告配置、受众追踪与日志上报 ---
 ||an.facebook.com^
@@ -134,9 +139,9 @@
 ||mqtt-mini.facebook.com^
 
 !=========================================
-! [Module 04] 🐦 X (Twitter) / Reddit / Telegram / Spotify 国际化平台净化
+! [Module 04] 🐦 X (Twitter) / Reddit / Telegram / Spotify 国际化平台防追踪与净化
 !=========================================
-! --- 1. X (Twitter) 广告与行为分析 ---
+! --- 1. X (Twitter) 广告、用户画像与行为分析 ---
 ||ads.twitter.com^
 ||ads-api.twitter.com^
 ||ad-service.twitter.com^
@@ -211,8 +216,8 @@
 ||www.omaze.com^
 
 !=========================================
-! [Module 05] 📺 智能电视/盒子、小米系、海康威视与智能硬件(小天才/小京鱼)净化
-! 说明: 拦截开机/开屏广告、系统级推销与数据挖掘，保留定位/监控/微联控制核心
+! [Module 05] 📺 智能电视/盒子、小米系、海康威视与智能硬件(小天才/小京鱼)防追踪净化
+! 说明: 拦截开机/开屏广告、后台数据挖掘与遥测，保留定位/监控/微联控制核心
 !=========================================
 ! --- 1. 电视/盒子开机与系统广告 ---
 ||mitv.tracking.miui.com^
@@ -264,7 +269,7 @@
 ||mazu.sec.miui.com^
 ||t[0-9]+\.a\.market\.xiaomi\.com^
 
-! --- 4. 海康威视 / 萤石云 App 开屏广告与商业推广拦截 ---
+! --- 4. 海康威视 / 萤石云 App 广告与行为分析上报拦截 ---
 ||ad.ys7.com^
 ||ads.ys7.com^
 ||ad.ezvizlife.com^
@@ -273,27 +278,37 @@
 ||dlog.ys7.com^
 ||stat.ys7.com^
 ||track.ys7.com^
+||metrics.ys7.com^
+||report.ys7.com^
 ||push-ad.ys7.com^
 ||mall.ys7.com^
+||log.ezvizlife.com^
+||stat.ezvizlife.com^
+||analytics.hikvision.com^
 
-! --- 5. 小天才电话手表 (okii/xtc) & 小京鱼 (京东微联) 开屏推广与遥测拦截 ---
+! --- 5. 小天才电话手表 (okii/xtc) & 小京鱼 (京东微联) 广告与隐私遥测拦截 ---
 ||ad.okii.com^
 ||ads.okii.com^
 ||log.okii.com^
 ||stat.okii.com^
+||track.okii.com^
+||metrics.okii.com^
+||report.okii.com^
 ||mall.okii.com^
 ||push-ad.okii.com^
 ||ad.xtc.com.cn^
 ||log.xtc.com.cn^
+||stat.xtc.com.cn^
 ||ad.smart.jd.com^
 ||log.smart.jd.com^
 ||stat.smart.jd.com^
+||track.smart.jd.com^
 ||mall.smart.jd.com^
 
 !=========================================
-! [Module 06] 🎬 腾讯/爱奇艺/优酷/阿里/生活电商/影音社交/银行/运营商 广告与追踪
+! [Module 06] 🎬 腾讯/爱奇艺/优酷/阿里/生活电商/影音社交/银行/运营商 广告与隐私反追踪
 !=========================================
-! --- 腾讯系 (广点通/优量汇/波点音乐/开屏与贴片广告) ---
+! --- 腾讯系 (广点通/优量汇/波点音乐/开屏广告与行为追踪) ---
 ||voipfinderrdsliveplay1.wxqcloud.qq.com^
 ||voipfinderrdsliveplay2.wxqcloud.qq.com^
 ||voipfinderrdsliveplay3.wxqcloud.qq.com^
@@ -318,15 +333,24 @@
 ||badjs.weixinbridge.com^
 ||log.weixin.qq.com^
 ||livep.l.qq.com^
-! 波点音乐 (Bodiamusic / TME 广告与日志)
+||btrace.qq.com^
+||mtrace.qq.com^
+||report.qq.com^
+||logs.qq.com^
+||h.trace.qq.com^
+||tdid.m.qq.com^
+! 波点音乐 (Bodiamusic / TME 广告与用户画像追踪)
 ||ad.bodian.kuwo.cn^
 ||ads.bodian.kuwo.cn^
 ||log.bodian.kuwo.cn^
 ||stat.bodian.kuwo.cn^
+||report.bodian.kuwo.cn^
 ||ad.tencentmusic.com^
 ||tmead.y.qq.com^
 ||tmeadbak.y.qq.com^
 ||stat.y.qq.com^
+||log.kuwo.cn^
+||mobilelog.kugou.com^
 
 ! --- 爱奇艺 & 优酷 (视频贴片与推广) ---
 ||cupid.ptqy.gitv.tv^
@@ -339,7 +363,7 @@
 ||gamex.mobile.youku.com^
 ||ykad-data.youku.com^
 
-! --- 阿里系 (淘宝/支付宝/高德/饿了么/钉钉/阿里妈妈 开屏广告与追踪) ---
+! --- 阿里系 (淘宝/支付宝/高德/饿了么/钉钉/阿里妈妈 广告与全链路行为追踪) ---
 ||h-adashx.ut.taobao.com^
 ||adashx.ut.taobao.com^
 ||adashbc.ut.taobao.com^
@@ -363,17 +387,22 @@
 ||amdc.m.taobao.com^
 ||ad.ele.me^
 ||optimus-ads.amap.com^
+||logs.amap.com^
 ||adash.man.aliyuncs.com^
 ||mdap.alipay.com^
 ||adgw.alipay.com^
-! 钉钉 (DingTalk 开屏推广与非核心行为埋点)
+||loggw.alipay.com^
+||ynuf.aliapp.org^$domain=~taobao.com|~alipay.com|~tmall.com
+! 钉钉 (DingTalk 开屏推广、使用习惯采集与遥测)
 ||ad.dingtalk.com^
 ||ads.dingtalk.com^
 ||log.dingtalk.com^
 ||stat.dingtalk.com^
 ||ut.dingtalk.com^
+||adash.dingtalk.com^
+||arms-retcode.aliyuncs.com^
 
-! --- 喜马拉雅 (开屏广告、声音贴片广告与行为统计) ---
+! --- 喜马拉雅 (开屏广告、声音贴片广告与跨应用行为追踪) ---
 ||ad.ximalaya.com^
 ||ads.ximalaya.com^
 ||adse.ximalaya.com^
@@ -382,9 +411,12 @@
 ||adwbs.ximalaya.com^
 ||location.ximalaya.com^
 ||xdcs-collector.ximalaya.com^
+||log.ximalaya.com^
+||stat.ximalaya.com^
+||tracker.ximalaya.com^
 ||mp.ximalaya.com^$domain=~ximalaya.com
 
-! --- 微博 (Weibo 开屏广告、信息流推广与行为统计) ---
+! --- 微博 (Weibo 开屏广告、信息流推广与隐私埋点) ---
 ||adimg.uve.weibo.com^
 ||adimg.mobile.sina.cn^
 ||u1.img.mobile.sina.cn^
@@ -397,12 +429,17 @@
 ||biz.weibo.com^
 ||zymo.mps.weibo.com^
 ||sdkapp.uve.weibo.com^
+||trace.sina.cn^
+||log.sina.cn^
+||rs.sinajs.cn^
 
-! --- 中国移动 App (开屏营销广告与统计追踪) ---
+! --- 中国移动 App (开屏营销广告、设备画像与统计追踪) ---
 ||ad.10086.cn^
 ||ads.10086.cn^
 ||log.10086.cn^
 ||stat.10086.cn^
+||track.10086.cn^
+||analytics.10086.cn^
 ||da.mmarket.com^
 ||ad.mmarket.com^
 
@@ -423,6 +460,7 @@
 ||mads.meituan.com^
 ||ad.dianping.com^
 ||dreport.dianping.com^
+||catfront.dianping.com^
 
 ! --- 京东系 (京东 / 京东金融 商业推广、追踪与HTTP-DNS) ---
 ||dsp-x.jd.com^
@@ -440,6 +478,7 @@
 ||gia.jd.com^
 ||orbit.jd.com^
 ||dns.jd.com^
+||blackhole.m.jd.com^
 
 ! --- 知乎 (开屏摇一摇、信息流商业推广与行为追踪) ---
 ||sugar.zhihu.com^
@@ -452,6 +491,7 @@
 ||ad.zhihu.com^
 ||ads.zhihu.com^
 ||lens.zhihu.com^
+||collector.zhihu.com^
 
 ! --- 银行与信用卡客户端 (建行 / 华夏 / 工商 / 招行掌上生活 开屏营销与非核心追踪) ---
 ! 中国建设银行 (CCB)
@@ -459,16 +499,19 @@
 ||ads.ccb.com^
 ||log.ccb.com^
 ||stat.ccb.com^
+||track.ccb.com^
 ! 华夏银行 (HXB)
 ||ad.hxb.com.cn^
 ||ads.hxb.com.cn^
 ||log.hxb.com.cn^
 ||stat.hxb.com.cn^
+||track.hxb.com.cn^
 ! 中国工商银行 (ICBC)
 ||ad.icbc.com.cn^
 ||ads.icbc.com.cn^
 ||log.icbc.com.cn^
 ||stat.icbc.com.cn^
+||track.icbc.com.cn^
 ||pageviewp.icbc.com.cn^
 ! 招商银行 & 掌上生活 (CMB)
 ||ad.cmbchina.com^
@@ -477,6 +520,9 @@
 ||ads.ccc.cmbchina.com^
 ||log.cmbchina.com^
 ||stat.cmbchina.com^
+||track.cmbchina.com^
+||log.ccc.cmbchina.com^
+||stat.ccc.cmbchina.com^
 
 ! --- 小红书 (开屏广告、信息流推广与埋点) ---
 ||ads-img-qc.xhscdn.com^
@@ -488,6 +534,7 @@
 ||referee.xiaohongshu.com^
 ||spider-tracker.xiaohongshu.com^
 ||data-api.xiaohongshu.com^
+||apm-track.xiaohongshu.com^
 
 ! --- 哔哩哔哩 B站 (商业广告、Banner推广、PCDN追踪与行为统计) ---
 ||cm.bilibili.com^
@@ -766,8 +813,8 @@
 @@||api.canon.com.cn^
 
 !=========================================
-! [Module 10] 🛡️ 跨平台隐私保护与系统遥测阻断 (精细化防误杀)
-! 覆盖: Apple (iOS/macOS) / 安卓通用追踪 SDK / Windows 10&11 / 跨平台 HTTP-DNS
+! [Module 10] 🛡️ 跨平台隐私保护与系统/第三方SDK反追踪 (精细化防误杀)
+! 覆盖: Apple (iOS/macOS) / 安卓通用追踪与设备指纹SDK / Windows 10&11 / 跨平台 HTTP-DNS
 !=========================================
 ! --- 1. Apple (iOS / macOS) 诊断遥测与广告归因拦截 ---
 ||metrics.apple.com^
@@ -795,7 +842,7 @@
 ||weather-analytics-events.apple.com^
 ||books-analytics-events.apple.com^
 
-! --- 2. 安卓通用第三方统计、画像与归因追踪 SDK ---
+! --- 2. 第三方统计、画像、设备指纹与归因追踪 SDK (全App通用) ---
 ! 友盟 (Umeng)
 ||alog.umeng.com^
 ||alog.umengcloud.com^
@@ -805,7 +852,7 @@
 ||errlog.umeng.com^
 ||aaid.umeng.com^
 ||plbslog.umeng.com^
-! 腾讯灯塔 / 移动分析 (MTA)
+! 腾讯灯塔 / 移动分析 (MTA) / Bugly 商业埋点
 ||mta.qq.com^
 ||pingma.qq.com^
 ||pingtcss.qq.com^
@@ -814,7 +861,17 @@
 ||tpns.qq.com^
 ||beacon.qq.com^
 ||astrategy.beacon.qq.com^
-! 百度 & 华米 OV 厂商基础遥测
+||rqd.uu.qq.com^
+||android.bugly.qq.com^
+||ios.bugly.qq.com^
+! 极光 / 个推 / 易观方舟 / 神策数据 / 百度统计 / 华米 OV 厂商基础遥测
+||stats.jpush.cn^
+||sis.jpush.io^
+||ali-stats.jpush.cn^
+||sdk.open.talk.igexin.com^
+||c-hzgt2.getui.com^
+||log.analysys.cn^
+||sensorsdata.cn^
 ||hm.baidu.com^
 ||hmma.baidu.com^
 ||metrics.data.hicloud.com^
@@ -825,6 +882,9 @@
 ||data.ads.oppomobile.com^
 ||st.vivo.com.cn^
 ||monitor-stsdk.vivo.com.cn^
+! 移动安全联盟 (OAID 匿名设备标识符追踪) & 数美/同盾非风控商业画像
+||msa-alliance.cn^
+||fp-it.fengkongcloud.com^
 
 ! --- 3. Windows 10 / 11 遥测与广告 ID 追踪拦截 ---
 ||v10.events.data.microsoft.com^
@@ -856,7 +916,7 @@
 ||corp.sts.microsoft.com^
 ||diagnostics.support.microsoft.com^
 
-! --- 4. 跨平台网页追踪器与主流 App 内置 HTTP-DNS 封锁 ---
+! --- 4. 跨平台网页追踪器、归因分析 (AppsFlyer/Adjust/Branch) 与主流 App 内置 HTTP-DNS 封锁 ---
 ||google-analytics.com^
 ||ssl.google-analytics.com^
 ||www.google-analytics.com^
@@ -865,6 +925,12 @@
 ||app-measurement.com^
 ||firebase-settings.crashlytics.com^
 ||crashlyticsreports-pa.googleapis.com^
+||appsflyer.com^
+||appsflyersdk.com^
+||adjust.com^
+||adjust.io^
+||branch.io^
+||app.link^$domain=~app.link
 ||omtrdc.net^
 ||2o7.net^
 ||demdex.net^
@@ -875,6 +941,7 @@
 ||outbrain.com^
 ||doubleverify.com^
 ||moatads.com^
+||sentry.io^
 ||httpdns.n.netease.com^
 ||httpdns.music.163.com^
 ||httpdns.alicdn.com^
@@ -884,6 +951,10 @@
 ||httpsdns.baidu.com^
 ||httpdns.meituan.com^
 ||httpdns.volcengineapi.com^
+||httpdns.ximalaya.com^
+||httpdns.weibo.com^
+||httpdns.zhihu.com^
+||httpdns.10086.cn^
 ||lofter.httpdns.c.163.com^
 
 !=========================================
