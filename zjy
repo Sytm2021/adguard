@@ -1,7 +1,7 @@
 !=========================================
 ! 📅 更新日期: 2026-12-14
-! 🚀 适用引擎: AdGuard Home
-! v=1.4.1 
+! 🚀 适用引擎: AdGuard Home 
+! v=1.4.2 
 !=========================================
 
 !=========================================
@@ -25,6 +25,10 @@
 ! --- Facebook 广域 CDN (防误杀模式) ---
 /scontent-[a-z]{3}[0-9]+.*\.fbcdn\.net/
 /external.*\.fbcdn\.net/
+
+! --- Spotify & 小米应用商店动态节点 ---
+/^audio-sp-.*\.spotifycdn\.com$/
+/^t[0-9]+\.a\.market\.xiaomi\.com$/
 
 ! --- Google / Spotify 广告节点动态匹配 ---
 /^adclick.*\.g\.doubleclick\.net$/
@@ -63,7 +67,6 @@
 ||log.bytedance.com^
 ||mon.zijieapi.com^
 ||log.zijieapi.com^
-||i.snssdk.com^$domain=~snssdk.com
 
 ! --- 穿山甲联盟、开屏广告与商业推广 ---
 ||lf-ad-nhs-pos.byteimg.com^
@@ -91,7 +94,7 @@
 
 !=========================================
 ! [Module 03] 🚧 Meta (Facebook / Instagram) 逃逸封锁与广告追踪净化
-! 说明: 封死 Fallback 备用通道、OHTTP 隧道与跨站追踪像素
+! 说明: 封死 Fallback 备用通道与 OHTTP 隧道
 !=========================================
 ! --- [核心] 广告配置、受众追踪与日志上报 ---
 ||an.facebook.com^
@@ -104,7 +107,6 @@
 ||creative.ak.fbcdn.net^
 ||ad.atdmt.com^
 ||analytics.facebook.com^
-||graph-video.facebook.com^$domain=~facebook.com
 
 ! --- [核心] 封死所有 Fallback (备用逃逸通道) ---
 ||graph-fallback.facebook.com^
@@ -123,9 +125,6 @@
 ||hub5pn.v6.sandai.net^
 ||xbase.cloud^
 ||cfd-features.argotunnel.com^
-
-! --- [修正] 仅拦截第三方站点的 Facebook 追踪插件 (防止破坏主站登录与消息) ---
-||connect.facebook.net^$domain=~facebook.com|~instagram.com|~messenger.com
 
 !=========================================
 ! [Module 04] 🐦 X (Twitter) / Reddit / Telegram / Spotify 国际化平台防追踪与净化
@@ -169,7 +168,6 @@
 ||ads-fa.spotify.com^
 ||analytics.spotify.com^
 ||audio-ak-spotify-com.akamaized.net^
-||audio-sp-.*\.spotifycdn\.com^
 ||b.scorecardresearch.com^
 ||bounceexchange.com^
 ||bs.serving-sys.com^
@@ -186,7 +184,6 @@
 ||log2.spotify.com^
 ||media-match.com^
 ||omaze.com^
-||open.spotify.com^$popup
 ||pagead46.l.doubleclick.net^
 ||partner.googleadservices.com^
 ||pubads.g.doubleclick.net^
@@ -253,7 +250,6 @@
 ||data.mistat.india.xiaomi.com^
 ||abtest.mistat.xiaomi.com^
 ||mazu.sec.miui.com^
-||t[0-9]+\.a\.market\.xiaomi\.com^
 
 ! --- 4. 海康威视 / 萤石云 App 广告与行为分析上报拦截 ---
 ||ad.ys7.com^
@@ -408,7 +404,6 @@
 ||log.ximalaya.com^
 ||stat.ximalaya.com^
 ||tracker.ximalaya.com^
-||mp.ximalaya.com^$domain=~ximalaya.com
 
 ! --- 微博 (Weibo 开屏广告、信息流推广与隐私埋点) ---
 ||adimg.uve.weibo.com^
@@ -521,7 +516,6 @@
 ||data.bilibili.com^
 ||log-reporter.bilibili.com^
 ||api.stats.bilibili.com^
-||mall.bilibili.com^$domain=~bilibili.com
 ||bvc.bilivideo.com^
 ||dataflow.biliapi.com^
 ||grpc.biliapi.net^$denyallow=app.biliapi.net|api.biliapi.net
@@ -572,13 +566,11 @@
 ||tpc.googlesyndication.com^
 ||www.googletagservices.com^
 ||fundingchoicesmessages.google.com^
-||googleads.$~script,domain=~googleads.github.io
-||static.doubleclick.net^$domain=youtube.com|music.youtube.com
 ||doubleclick.net^
 ||s.youtube.com^
 ||ad.youtube.com^
 
-! --- 阻断 YouTube / YouTube Music QUIC 协议以防止绕过过滤 ---
+! --- 阻断 YouTube / YouTube Music HTTP/3 (HTTPS DNS 记录) 以防止绕过过滤 ---
 ||googlevideo.com^$dnstype=HTTPS
 ||youtube.com^$dnstype=HTTPS
 ||music.youtube.com^$dnstype=HTTPS
@@ -902,7 +894,6 @@
 ||adjust.com^
 ||adjust.io^
 ||branch.io^
-||app.link^$domain=~app.link
 ||omtrdc.net^
 ||2o7.net^
 ||demdex.net^
