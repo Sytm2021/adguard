@@ -1,19 +1,15 @@
 !=========================================
 ! 📅 更新日期: 2026-12-13
-! 🚀 适用引擎: AdGuard Home / OpenWrt
-! v=1.3.6 
+! 适用引擎: AdGuard Home / OpenWrt
+! v=1.4.0 
 !=========================================
 
 !=========================================
-! [Module 01] 🎯 动态正则与广告/追踪特征匹配
+! [Module 01] 🎯 动态正则与广告/追踪特征匹配 (精细防误杀)
 !=========================================
 ! --- 穿山甲/字节系 动态特征 ---
 /pangolin.*\.com/
 /pangolin.*\.net/
-/webcast.*\.douyin\.com/
-/live.*\.douyin\.com/
-/webcast.*\.bytegecko\.com/
-/webcast.*\.amemv\.com/
 /p[0-9]+-be-pack-sign\.byteimg\.com/
 /sf[0-9]+-ttcdn-tos\.pstatp\.com/
 /mon[0-9]+.*\.fqnovel\.com/
@@ -36,13 +32,11 @@
 /^adeventtracker\.spotify\.com$/
 
 !=========================================
-! [Module 02] 🌪️ 字节系深度净化 (根域名毁灭 + 开屏/信息流广告 + 行为追踪)
+! [Module 02] 🌪️ 字节系深度净化 (开屏/信息流广告 + 行为追踪，保留正常直播/视频加载)
 ! 说明: 针对番茄小说、抖音极速版、今日头条的开屏广告、穿山甲联盟与设备指纹上报
 !=========================================
-! --- 火山引擎与广告加速 ---
+! --- 火山引擎广告加速 (剥离主域防误杀第三方云服务) ---
 ||vegslb.com^
-||volcengine.com^
-||volcengineapi.com^
 ||ecombdimg.com^
 ||ecombdapi.com^
 ||obj.ecombdstatic.com^
@@ -57,9 +51,8 @@
 ||fqnovelvod.com^
 ||dig.bdurl.net^
 
-! --- 字节系核心控制、更新与全量遥测追踪 ---
+! --- 字节系核心控制与全量遥测追踪 ---
 ||bytescm.com^
-||bytegecko.com^
 ||mcs.snssdk.com^
 ||toblog.ctobsnssdk.com^
 ||log0-applog-lq.fqnovel.com^
@@ -68,8 +61,6 @@
 ||applog.snssdk.com^
 ||applog-hl.snssdk.com^
 ||is.snssdk.com^
-||ttwebview.com^
-||ncdn.ttwebview.com^
 ||log.bytedance.com^
 ||mon.zijieapi.com^
 ||log.zijieapi.com^
@@ -134,9 +125,8 @@
 ||xbase.cloud^
 ||cfd-features.argotunnel.com^
 
-! --- [修正] API 滥用防护 ---
-||connect.facebook.net^
-||mqtt-mini.facebook.com^
+! --- [修正] 仅拦截第三方站点的 Facebook 追踪插件 (防止破坏主站登录与消息) ---
+||connect.facebook.net^$domain=~facebook.com|~instagram.com|~messenger.com
 
 !=========================================
 ! [Module 04] 🐦 X (Twitter) / Reddit / Telegram / Spotify 国际化平台防追踪与净化
@@ -150,7 +140,6 @@
 ||pixel.twitter.com^
 ||scribe.twitter.com^
 ||syndication.twitter.com^
-||legal.twitter.com^
 ||ads.x.com^
 ||analytics.x.com^
 ||p.x.com^
@@ -193,7 +182,6 @@
 ||doubleclick.net^
 ||ds.serving-sys.com^
 ||googleadservices.com^
-||gtssl2-ocsp.geotrust.com^
 ||js.moatads.com^
 ||log.spotify.com^
 ||log2.spotify.com^
@@ -255,8 +243,7 @@
 ||ad.hpplay.cn^
 ||rp.hpplay.cn^
 
-! --- 3. 手机端毒瘤 SDK/云相册/遥测统计 ---
-||galleryapi.micloud.xiaomi.net^
+! --- 3. 手机端毒瘤 SDK/遥测统计 (已剥离云相册接口防误杀) ---
 ||pfga0.market.xiaomi.com^
 ||global.ad.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
@@ -363,7 +350,7 @@
 ||gamex.mobile.youku.com^
 ||ykad-data.youku.com^
 
-! --- 阿里系 (淘宝/支付宝/高德/饿了么/钉钉/阿里妈妈 广告与全链路行为追踪) ---
+! --- 阿里系 (淘宝/支付宝/高德/饿了么/钉钉/阿里妈妈 精细防误杀拦截) ---
 ||h-adashx.ut.taobao.com^
 ||adashx.ut.taobao.com^
 ||adashbc.ut.taobao.com^
@@ -384,15 +371,23 @@
 ||ai.m.taobao.com^
 ||re.m.taobao.com^
 ||agoodm.m.taobao.com^
-||amdc.m.taobao.com^
 ||ad.ele.me^
 ||optimus-ads.amap.com^
 ||logs.amap.com^
 ||adash.man.aliyuncs.com^
-||mdap.alipay.com^
+! 支付宝 (Alipay 精细化拦截：仅阻断纯广告投放与非核心行为埋点，保留风控与调度避免支付卡顿/误杀)
+||ad.alipay.com^
+||ads.alipay.com^
 ||adgw.alipay.com^
+||adx.alipay.com^
+||xlight.alipay.com^
+||mdap.alipay.com^
 ||loggw.alipay.com^
-||ynuf.aliapp.org^$domain=~taobao.com|~alipay.com|~tmall.com
+||loggw.alipay.com.cn^
+||tracert.alipay.com^
+||kcart.alipay.com^
+||artemis.alipay.com^
+||arms-retcode.alipay.com^
 ! 钉钉 (DingTalk 开屏推广、使用习惯采集与遥测)
 ||ad.dingtalk.com^
 ||ads.dingtalk.com^
@@ -462,7 +457,7 @@
 ||dreport.dianping.com^
 ||catfront.dianping.com^
 
-! --- 京东系 (京东 / 京东金融 商业推广、追踪与HTTP-DNS) ---
+! --- 京东系 (京东 / 京东金融 商业推广与追踪，已剥离图片与搜索核心域名防误杀) ---
 ||dsp-x.jd.com^
 ||xlog.jd.com^
 ||janapi.jd.com^
@@ -478,7 +473,6 @@
 ||gia.jd.com^
 ||orbit.jd.com^
 ||dns.jd.com^
-||blackhole.m.jd.com^
 
 ! --- 知乎 (开屏摇一摇、信息流商业推广与行为追踪) ---
 ||sugar.zhihu.com^
@@ -493,36 +487,21 @@
 ||lens.zhihu.com^
 ||collector.zhihu.com^
 
-! --- 银行与信用卡客户端 (建行 / 华夏 / 工商 / 招行掌上生活 开屏营销与非核心追踪) ---
+! --- 银行与信用卡客户端 (建行 / 华夏 / 工商 / 招行掌上生活 仅拦截纯广告子域) ---
 ! 中国建设银行 (CCB)
 ||ad.ccb.com^
 ||ads.ccb.com^
-||log.ccb.com^
-||stat.ccb.com^
-||track.ccb.com^
 ! 华夏银行 (HXB)
 ||ad.hxb.com.cn^
 ||ads.hxb.com.cn^
-||log.hxb.com.cn^
-||stat.hxb.com.cn^
-||track.hxb.com.cn^
 ! 中国工商银行 (ICBC)
 ||ad.icbc.com.cn^
 ||ads.icbc.com.cn^
-||log.icbc.com.cn^
-||stat.icbc.com.cn^
-||track.icbc.com.cn^
-||pageviewp.icbc.com.cn^
 ! 招商银行 & 掌上生活 (CMB)
 ||ad.cmbchina.com^
 ||ads.cmbchina.com^
 ||ad.ccc.cmbchina.com^
 ||ads.ccc.cmbchina.com^
-||log.cmbchina.com^
-||stat.cmbchina.com^
-||track.cmbchina.com^
-||log.ccc.cmbchina.com^
-||stat.ccc.cmbchina.com^
 
 ! --- 小红书 (开屏广告、信息流推广与埋点) ---
 ||ads-img-qc.xhscdn.com^
@@ -568,10 +547,9 @@
 ||ct.xiaojukeji.com^
 ||themis.xiaojukeji.com^
 
-! --- 拼多多 ---
+! --- 拼多多 (仅拦截广告图床，全量放行主站业务) ---
 ||adim.pinduoduo.com^
 ||titan.pinduoduo.com^
-||images.pinduoduo.com^
 @@||pinduoduo.com^
 
 ! --- 搜狗 & 微软 跨应用隐私与遥测追踪 ---
@@ -597,7 +575,6 @@
 ||fundingchoicesmessages.google.com^
 ||googleads.$~script,domain=~googleads.github.io
 ||static.doubleclick.net^$domain=youtube.com|music.youtube.com
-||safebrowsing.googleapis-cn.com^
 ||doubleclick.net^
 ||s.youtube.com^
 ||ad.youtube.com^
@@ -842,7 +819,7 @@
 ||weather-analytics-events.apple.com^
 ||books-analytics-events.apple.com^
 
-! --- 2. 第三方统计、画像、设备指纹与归因追踪 SDK (全App通用) ---
+! --- 2. 第三方统计、画像、设备指纹与归因追踪 SDK (已剥离推送通道防消息延迟) ---
 ! 友盟 (Umeng)
 ||alog.umeng.com^
 ||alog.umengcloud.com^
@@ -858,7 +835,6 @@
 ||pingtcss.qq.com^
 ||oth.eve.mdt.qq.com^
 ||oth.str.mdt.qq.com^
-||tpns.qq.com^
 ||beacon.qq.com^
 ||astrategy.beacon.qq.com^
 ||rqd.uu.qq.com^
@@ -868,8 +844,6 @@
 ||stats.jpush.cn^
 ||sis.jpush.io^
 ||ali-stats.jpush.cn^
-||sdk.open.talk.igexin.com^
-||c-hzgt2.getui.com^
 ||log.analysys.cn^
 ||sensorsdata.cn^
 ||hm.baidu.com^
@@ -882,9 +856,8 @@
 ||data.ads.oppomobile.com^
 ||st.vivo.com.cn^
 ||monitor-stsdk.vivo.com.cn^
-! 移动安全联盟 (OAID 匿名设备标识符追踪) & 数美/同盾非风控商业画像
+! 移动安全联盟 (OAID 匿名设备标识符追踪，已剥离数美/同盾防金融风控拦截)
 ||msa-alliance.cn^
-||fp-it.fengkongcloud.com^
 
 ! --- 3. Windows 10 / 11 遥测与广告 ID 追踪拦截 ---
 ||v10.events.data.microsoft.com^
@@ -950,7 +923,6 @@
 ||httpdns.baidu.com^
 ||httpsdns.baidu.com^
 ||httpdns.meituan.com^
-||httpdns.volcengineapi.com^
 ||httpdns.ximalaya.com^
 ||httpdns.weibo.com^
 ||httpdns.zhihu.com^
@@ -990,6 +962,7 @@
 @@||epass.icbc.com.cn^
 @@||sbank.hxb.com.cn^
 @@||ebank.hxb.com.cn^
+@@||fengkongcloud.com^$important
 
 ! --- 3. 苹果电脑 (macOS) & 苹果手机 (iOS) 核心通信与证书验证 ---
 ! 防止 Mac 打开第三方软件时验证证书卡死（图标在程序坞一直跳动）
@@ -1032,7 +1005,7 @@
 @@||s.miwifi.com^
 @@||broker.mqtt.pandora.xiaomi.com^
 @@||ota.cdn.pandora.xiaomi.com^
-! 小米系统推送 (MiPush) 与基础服务
+! 小米系统推送 (MiPush) 、云相册与基础服务
 @@||xmpush.xiaomi.com^
 @@||resolver.msg.xiaomi.net^
 @@||cn.app.chat.xiaomi.net^
@@ -1048,6 +1021,7 @@
 @@||app.market.xiaomi.com^
 @@||file.market.xiaomi.com^
 @@||i.mi.com^
+@@||micloud.xiaomi.net^
 
 ! --- 6. 小米天气精准放行 (恢复实况、预警、生活指数与动态图标) ---
 @@||weatherapi.market.xiaomi.com^$important
@@ -1084,18 +1058,31 @@
 @@||alidocs.dingtalk.com^
 @@||static.dingtalk.com^
 
-! --- 8. 阿里 / 美团 / 京东 / 知乎 / 小红书 / B站 / 喜马拉雅 / 波点 / 微博 / 移动 / 滴滴 核心业务防误杀 ---
-! 阿里系
+! --- 8. 阿里 / 支付宝 / 美团 / 京东 / 知乎 / 小红书 / B站 / 喜马拉雅 / 波点 / 微博 / 移动 / 滴滴 核心业务防误杀 ---
+! 阿里系 & 支付宝
 @@||acs.m.taobao.com^
 @@||h5api.m.taobao.com^
 @@||api.m.taobao.com^
+@@||amdc.m.taobao.com^
 @@||gw.alicdn.com^
 @@||img.alicdn.com^
 @@||mdn.alipay.com^
 @@||mobilegw.alipay.com^
+@@||mapi.alipay.com^
+@@||openapi.alipay.com^
+@@||render.alipay.com^
+@@||auth.alipay.com^
+@@||excashier.alipay.com^
+@@||cashier.alipay.com^
+@@||qr.alipay.com^
+@@||amdc.alipay.com^
+@@||ynuf.alipay.com^$important
+@@||ynuf.aliapp.org^$important
+@@||alipayobjects.com^
+@@||alipay-eco.com^
 @@||restapi.amap.com^
 @@||m5.amap.com^
-! 美团 & 京东
+! 美团 & 京东 & 拼多多
 @@||apimobile.meituan.com^
 @@||waimai.meituan.com^
 @@||i.meituan.com^
@@ -1103,7 +1090,9 @@
 @@||color.jd.com^
 @@||passport.jd.com^
 @@||pay.jd.com^
+@@||blackhole.m.jd.com^
 @@||360buyimg.com^
+@@||images.pinduoduo.com^
 ! 知乎 & 小红书 & B站 & 滴滴
 @@||api.zhihu.com^
 @@||www.zhihu.com^
