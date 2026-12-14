@@ -1,7 +1,7 @@
 !=========================================
-! 📅 更新日期: 2026-12-13
-! 适用引擎: AdGuard Home / OpenWrt
-! v=1.4.0 
+! 📅 更新日期: 2026-12-14
+! 🚀 适用引擎: AdGuard Home / OpenWrt
+! v=1.4.1 
 !=========================================
 
 !=========================================
@@ -26,8 +26,7 @@
 /scontent-[a-z]{3}[0-9]+.*\.fbcdn\.net/
 /external.*\.fbcdn\.net/
 
-! --- YouTube / Spotify 广告节点动态匹配 ---
-/^r[0-9]+---sn-.*\.googlevideo\.com$/
+! --- Google / Spotify 广告节点动态匹配 ---
 /^adclick.*\.g\.doubleclick\.net$/
 /^adeventtracker\.spotify\.com$/
 
@@ -931,40 +930,15 @@
 
 !=========================================
 ! [Module 11] 🚑 智能白名单 (生命维持系统)
-! 覆盖: 海康威视/小天才/小京鱼/银行风控/钉钉/波点/喜马拉雅/微博/移动/苹果/Windows/小米IoT/微信/电商/ERP
+! 覆盖: 系统基础/苹果/Windows/银行风控/小米IoT/智能硬件/微信钉钉/阿里电商/影音社交/国际平台
 !=========================================
-! --- 1. 海康威视监控 / 萤石云 / 小天才手表 / 小京鱼核心业务 ---
-@@||api.ys7.com^
-@@||open.ys7.com^
-@@||v2.ys7.com^
-@@||auth.ys7.com^
-@@||alarm.ys7.com^
-@@||ezvizlife.com^
-@@||hikvision.com^
-@@||hik-connect.com^
-@@||api.okii.com^
-@@||watch.okii.com^
-@@||lbs.okii.com^
-@@||im.okii.com^
-@@||api.smart.jd.com^
-@@||mqtt.smart.jd.com^
-@@||joylink.jd.com^
+! --- 1. 系统基础、全球时间同步与网络连通性检测 ---
+@@||pool.ntp.org^
+@@||time.apple.com^
+@@||clients4.google.com^
+@@||jsonip.com^$important
 
-! --- 2. 银行客户端核心风控与网银网关防误杀 (建行/华夏/工行/招行掌上生活) ---
-! 防止触发银行 App 安全风控导致无法登录、转账或加载网络异常
-@@||metric.ccc.cmbchina.com^$important
-@@||mbank.cmbchina.com^
-@@||xyk.cmbchina.com^
-@@||ccc.cmbchina.com^
-@@||ibsbjstar.ccb.com.cn^
-@@||mobile.ccb.com^
-@@||mybank.icbc.com.cn^
-@@||epass.icbc.com.cn^
-@@||sbank.hxb.com.cn^
-@@||ebank.hxb.com.cn^
-@@||fengkongcloud.com^$important
-
-! --- 3. 苹果电脑 (macOS) & 苹果手机 (iOS) 核心通信与证书验证 ---
+! --- 2. 苹果电脑 (macOS) & 苹果手机 (iOS) 核心通信与证书验证 ---
 ! 防止 Mac 打开第三方软件时验证证书卡死（图标在程序坞一直跳动）
 @@||ocsp.apple.com^
 @@||ocsp2.apple.com^
@@ -982,7 +956,7 @@
 @@||icloud-content.com^
 @@||mzstatic.com^
 
-! --- 4. Windows 电脑网络连通性与更新保障 (防右下角误报“小地球/无Internet”) ---
+! --- 3. Windows 电脑网络连通性与更新保障 (防右下角误报“小地球/无Internet”) ---
 @@||msftconnecttest.com^
 @@||msftncsi.com^
 @@||dns.msftncsi.com^
@@ -993,6 +967,20 @@
 @@||download.windowsupdate.com^
 @@||login.live.com^
 @@||login.microsoftonline.com^
+
+! --- 4. 银行客户端核心风控与网银网关防误杀 (建行/华夏/工行/招行掌上生活) ---
+! 防止触发银行 App 安全风控导致无法登录、转账或加载网络异常
+@@||metric.ccc.cmbchina.com^$important
+@@||mbank.cmbchina.com^
+@@||xyk.cmbchina.com^
+@@||ccc.cmbchina.com^
+@@||ibsbjstar.ccb.com.cn^
+@@||mobile.ccb.com^
+@@||mybank.icbc.com.cn^
+@@||epass.icbc.com.cn^
+@@||sbank.hxb.com.cn^
+@@||ebank.hxb.com.cn^
+@@||fengkongcloud.com^$important
 
 ! --- 5. 小米 IoT 智能家居 & 系统核心防掉线 ---
 @@||io.mi.com^
@@ -1034,7 +1022,24 @@
 @@||geofence.sys.miui.com^$important
 @@||data.sec.miui.com^$important
 
-! --- 7. 微信 (WeChat) & 钉钉 (DingTalk) 核心办公通信防误杀白名单 ---
+! --- 7. 海康威视监控 / 萤石云 / 小天才手表 / 小京鱼核心业务 ---
+@@||api.ys7.com^
+@@||open.ys7.com^
+@@||v2.ys7.com^
+@@||auth.ys7.com^
+@@||alarm.ys7.com^
+@@||ezvizlife.com^
+@@||hikvision.com^
+@@||hik-connect.com^
+@@||api.okii.com^
+@@||watch.okii.com^
+@@||lbs.okii.com^
+@@||im.okii.com^
+@@||api.smart.jd.com^
+@@||mqtt.smart.jd.com^
+@@||joylink.jd.com^
+
+! --- 8. 微信 (WeChat) & 钉钉 (DingTalk) 核心办公通信防误杀白名单 ---
 @@||short.weixin.qq.com^
 @@||szshort.weixin.qq.com^
 @@||szlong.weixin.qq.com^
@@ -1058,7 +1063,7 @@
 @@||alidocs.dingtalk.com^
 @@||static.dingtalk.com^
 
-! --- 8. 阿里 / 支付宝 / 美团 / 京东 / 知乎 / 小红书 / B站 / 喜马拉雅 / 波点 / 微博 / 移动 / 滴滴 核心业务防误杀 ---
+! --- 9. 阿里 / 支付宝 / 美团 / 京东 / 知乎 / 小红书 / B站 / 喜马拉雅 / 波点 / 微博 / 移动 / 滴滴 核心业务防误杀 ---
 ! 阿里系 & 支付宝
 @@||acs.m.taobao.com^
 @@||h5api.m.taobao.com^
@@ -1123,9 +1128,6 @@
 @@||client.app.coc.10086.cn^
 @@||touch.10086.cn^
 
-! --- 9. 企业办公 ERP 系统放行 (成都九建) ---
-@@||builderp.cn^$important
-
 ! --- 10. Google / YouTube / YouTube Music 核心账户与媒体流防误杀 ---
 @@||accounts.google.com^
 @@||googleapis.com^
@@ -1162,9 +1164,3 @@
 @@||api.x.com^
 @@||pbs.twimg.com^
 @@||video.twimg.com^
-
-! --- 13. 系统基础、全球时间同步与网络连通性检测 ---
-@@||pool.ntp.org^
-@@||time.apple.com^
-@@||clients4.google.com^
-@@||jsonip.com^$important
